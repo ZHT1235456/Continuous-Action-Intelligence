@@ -11,11 +11,9 @@ export async function camera(){
   const reader=pixelReader()
   const lens=setupView(null,null,null,{canvas:new OffscreenCanvas(512,288),street:{scene:'avenue',continuous:true}})
   return function test({duration=80,delay=4,pace=13.4,seed=0,gap=-1,caseName='normal'}={}){
-    const sim=new Drive(pace,seed),brain=createBrain(),series=[]
+    const sim=new Drive(pace,seed,{cross:caseName!=='no-cross',truck:caseName!=='no-truck'})
+    const brain=createBrain(),series=[]
     if(caseName==='clear')sim.traffic.at=()=>[]
-    const traffic=sim.traffic.at.bind(sim.traffic)
-    if(caseName==='no-cross')sim.traffic.at=(x,t)=>traffic(x,t).filter(a=>a.kind!=='cross')
-    if(caseName==='no-truck')sim.traffic.at=(x,t)=>traffic(x,t).filter(a=>a.kind!=='truck')
     const n=sim.navigator
     let pending,passed=0,intersections=0,maxY=0,minY=0,stopped=0
     let nearest=null,closest=Infinity
@@ -44,7 +42,7 @@ export async function camera(){
       sim.step()
     }
     return {caseName,duration,delay,pace,seed,gap,t:sim.k/100,distance:sim.path,contact:sim.hit,offroad:sim.road,
-      minGap:sim.minGap,nearest,minY,maxY,stopped:stopped/100,depotSites:passed,intersections,
+      minGap:sim.minGap,trafficGap:sim.trafficGap,nearest,minY,maxY,stopped:stopped/100,depotSites:passed,intersections,
       passes:n.passes,returns:n.returned,yields:n.yields,used:sim.driver.count,series}
   }
 }

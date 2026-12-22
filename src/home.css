@@ -36,15 +36,41 @@ a:focus-visible .enter,a:active .enter{background:var(--gold);border-color:var(-
  a:hover .enter{background:var(--gold);border-color:var(--gold);color:#1c201e}
  a:hover .enter svg{transform:translateX(5%)}
 }
-#launch{z-index:3;background:#0a1115db;backdrop-filter:blur(16px);animation:appear .26s both;letter-spacing:.17em}
-#launch:not([hidden]){display:grid;place-items:center}
-#cancel{position:absolute;top:5vh;left:var(--edge)}
-#launch div{text-align:center}
-#launch i{display:block;width:130px;margin:20px auto;height:2px;background:#ffffff29;overflow:hidden}
-#launch i:after{content:'';display:block;width:50px;height:2px;background:var(--gold);animation:progress 1s ease-in-out infinite alternate}
-@keyframes appear{from{opacity:0}}
-@keyframes progress{to{transform:translateX(82px)}}
-iframe{opacity:0;z-index:2;pointer-events:none;transition:opacity .46s var(--fly);background:#0c1214}
+/* A single, moving crop opens the selected half of the home screen. */
+#launch{--sweep:cubic-bezier(.58,.03,.15,1);--move:810ms;z-index:3;overflow:hidden;pointer-events:none}
+#poster{position:absolute;inset:0;clip-path:inset(var(--crop));background:#0c161b;transition:clip-path var(--move) var(--sweep),opacity .36s ease}
+#still{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ transform:translate3d(var(--dx),var(--dy),0) scale(var(--zoom));transition:transform var(--move) var(--sweep)}
+#still img{flex:none;width:max(100vw,100dvh);aspect-ratio:1;filter:saturate(.9)}
+#shade{position:absolute;inset:0;background:linear-gradient(0deg,#030911eb,transparent 52%),linear-gradient(90deg,#05101a6e,transparent 53%),linear-gradient(#040e1566,transparent 24%)}
+#launch[data-scene=flight] #shade{background:linear-gradient(0deg,#021211ee,transparent 52%),linear-gradient(90deg,#03191373,transparent 60%),linear-gradient(#04181366,transparent 26%)}
+#titlecard{position:absolute;inset:0;transform:translate3d(var(--tx),var(--ty),0);transition:transform var(--move) var(--sweep),opacity .24s}
+#titlecard .caption{transform-origin:left bottom;transition:transform .4s var(--fly),opacity .26s}
+#titlecard .kind:after{content:'';width:clamp(60px,6vw,108px);height:1px;transform-origin:left;transform:scaleX(0);transition:transform .6s .3s var(--fly);
+ background:linear-gradient(90deg,#ffdfaa3b,#fff5cf 50%,#ffdfaa3b) 0 0/240% 100%;animation:glide 1.56s linear infinite alternate}
+#cancel{position:absolute;z-index:1;top:clamp(18px,3.75vh,54px);left:var(--edge);transition:opacity .24s;opacity:0;color:var(--ivory)}
+#notice{position:absolute;bottom:4vh;left:var(--edge);color:var(--ivory);font-size:14px}
+#launch.wide #poster{clip-path:inset(0)}
+#launch.wide #still{transform:translate3d(0,0,0) scale(1)}
+#launch.wide #still img{animation:dolly 12s ease-out both}
+#launch.wide #titlecard{transform:translate3d(0,-.6vh,0)}
+#launch.wide .kind:after{transform:scaleX(1)}
+#launch.wide:not(.dissolve):not(.returning) #cancel{opacity:1;transition-delay:.44s}
+#launch.dissolve #poster{opacity:0;transition:opacity .72s .04s cubic-bezier(.48,.02,.4,1)}
+#launch.dissolve #still{filter:blur(18px) brightness(1.08);transform:scale(1.095);transition:filter .42s ease-in,transform .7s ease-in}
+#launch.returning #still{transition:filter .3s ease-out,transform var(--move) var(--sweep)}
+#launch.returning.wide #still{transition-duration:.32s}
+#launch.returning.wide .caption{transition-delay:.16s}
+#launch.dissolve .caption{opacity:0;transform:translateY(-22px);transition-duration:.42s}
+#launch.dissolve #cancel,#launch.returning #cancel{pointer-events:none}
+#launch.returning{--move:610ms;--sweep:cubic-bezier(.52,.02,.23,1)}
+#launch.returning #still img{animation:none}
+#launch.returning .kind:after{transition-delay:0s}
+#menu header,#menu .enter{transition:opacity .24s}
+#menu[inert] header,#menu[inert] .enter{opacity:0}
+@keyframes glide{to{background-position:100% 0}}
+@keyframes dolly{from{transform:scale(1)}to{transform:scale(1.085)}}
+iframe{opacity:0;z-index:2;pointer-events:none;background:#0c1214}
 .live iframe{pointer-events:auto;opacity:1}
 .live #menu{visibility:hidden}
 

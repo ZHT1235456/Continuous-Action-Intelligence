@@ -11,6 +11,7 @@ import {wetReflection} from './reflection.mjs'
 import {maps} from './maps.mjs'
 import {city,skyline,streetDetail} from './city.mjs'
 import {avenue} from './avenue.mjs'
+import {FLEET_SIZE} from '../sim/avenue.mjs'
 import {lighting} from './lights.mjs'
 import {vehicle,character,pose,trafficModel} from './vehicles.mjs'
 import {clamp} from '../sim/math.mjs'
@@ -72,9 +73,8 @@ export function setupView(container,marker,video,lens=null) {
   const cars=[0x3972a2,0xc92f32,0x7a8f9a,0x225e75].map((paint,i)=>vehicle({paint,variant:i%3}))
   scene.add(ego,van,person,...cars)
   const all=[...cars,van,person]
-  // Opposite traffic stays physically isolated behind the central median.
-  // It is scenery and never participates in perception or scoring.
-  const opposing=[0xc0c6cd,0x384658,0x237885,0xb84e38,0x356cb1,0x412e35,0x90a7b1,0xeae9db,0x267573].map(trafficModel)
+  const paints=[0xc0c6cd,0x384658,0x237885,0xb84e38,0x356cb1,0x412e35,0x90a7b1,0xeae9db,0x267573]
+  const opposing=Array.from({length:FLEET_SIZE},(_,i)=>trafficModel(paints[i%paints.length],i))
   scene.add(...opposing)
   const lightRig=lighting(scene,ego,van,cars,opposing)
   const reflect=quality!=='lite'?streetProbes(renderer,scene,skyMesh,overlays,sun,ego,[ego,...all,...opposing]):null
@@ -111,8 +111,8 @@ export function setupView(container,marker,video,lens=null) {
     const walk=hasWalkway(config.scene)
     for(let i=0;i<opposing.length;i++) {
       const car=opposing[i]
-      const origin=oppositeStation(i,t,walk?config.marker:null)
-      const s=config.continuous?origin+423*Math.ceil((e.x-50-origin)/423):origin
+      if(config.continuous||i>=9){car.visible=false;continue}
+      const s=oppositeStation(i,t,walk?config.marker:null)
       car.visible=s>e.x-34&&s-e.x<170&&config.scene!=='cross'
       car.position.set(i%3===0?-12.43:-8.83,0,-s)
     }
@@ -121,7 +121,7 @@ export function setupView(container,marker,video,lens=null) {
       // Static trucks and crossing cars exist in truth before sensor reveal.
       // The occluded pedestrian only exits the shelter at reveal.
       if(a.visible===false&&a.kind==='ped')continue
-      const m=a.kind==='ped'?person:a.kind==='truck'?van:cars[a.id-1]
+      const m=a.kind==='opposing'?opposing[a.slot]:a.kind==='ped'?person:a.kind==='truck'?van:cars[a.id-1]
       if(!m)continue
       m.visible=true;pose(m,a,t)
       if(a.kind==='ped')m.position.y=pavementHeight(m.position.x)
@@ -205,30 +205,33 @@ export function setupView(container,marker,video,lens=null) {
       maskSigns(eye,e)
     }else{
       const detail=selected==='detail'
+      // Move only the spectator camera, after the forward image has been captured.
+      const intro=selected==='follow'?(opts?.intro??0):0
       const slim=clamp((1.17-aspect)/.75,0,1)
       const correction=selected==='follow'?.164*clamp((.98-aspect)/.62,0,1):detail?.176*slim:0
       const zoom=clamp((cam.distance-4.7)/(presets[selected].distance-4.7),.05,1)
-      const rawHeading=selected==='top'?0:cam.angle+e.psi*.42+correction
+      const rawHeading=selected==='top'?0:cam.angle+e.psi*.42+correction-.31*intro
       const sideView=clamp((.83-Math.cos(rawHeading))/.53,0,1)
       const shallow=detail?Math.max(slim,clamp((795-w+inset)/300,0,1)):0
-      const ahead=selected==='top'?cam.ahead:cam.ahead*zoom*(1-.78*shallow)*(1-.79*sideView)
+      const ahead=selected==='top'?cam.ahead:cam.ahead*zoom*(1-.78*shallow)*(1-.79*sideView)*(1-.72*intro)
       const fit=detail?Math.max(1+.17*shallow+.76*slim,.916/Math.max(.215,aspect)):portrait?1.13:selected==='follow'&&h<560?1.115:1
-      const distance=cam.distance*fit
-      const scale=distance*Math.cos(cam.pitch)
+      const distance=cam.distance*fit*(1-.43*intro)
+      const pitch=cam.pitch-.19*intro
+      const scale=distance*Math.cos(pitch)
       const angle=detail||selected==='follow'
         ?chaseHeading(rawHeading,e.y,scale,cam.angle-presets[selected].angle)
         :rawHeading
       const dx=Math.sin(angle),dz=Math.cos(angle)
       // A pivot around the road tangent keeps the car stable while orbiting.
       const shift=selected==='top'?0:0.85
-      camera.position.set(-e.y+scale*dx,distance*Math.sin(cam.pitch)+shift,-e.x+scale*dz-(selected==='top'?ahead:0))
+      camera.position.set(-e.y+scale*dx,distance*Math.sin(pitch)+shift,-e.x+scale*dz-(selected==='top'?ahead:0))
       camera.up.set(0,1,0)
       if(selected==='top') {
         camera.position.set(-e.y,distance,-e.x-ahead)
         camera.up.set(0,0,-1)
       }
-      camera.fov=cam.fov
-      const up=detail?.778-.19*sideView:.508+(1-zoom)*.24
+      camera.fov=cam.fov-9*intro
+      const up=detail?.778-.19*sideView:.508+(1-zoom)*.24+.24*intro
       camera.lookAt(-e.y-ahead*dx*.38,up,-e.x-ahead*dz)
     }
     // Move the optical centre into the open part of the HUD, keeping the whole

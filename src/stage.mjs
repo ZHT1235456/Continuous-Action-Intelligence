@@ -9,6 +9,15 @@ export function stage(name,labels,start=0){
   const air=name==='flight'
   const state={world:$('world'),index:start,paused:false,failed:false,fpv:false,dirty:true}
   document.body.classList.add(name,'loading')
+  state.presented=!isEmbed
+  if(isEmbed)document.body.classList.add('cued')
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  // A purely optical move. Simulation time freezes it when the user pauses.
+  state.opening=t=>{
+    if(reduced.matches||t>=2.75)return 0
+    const s=Math.max(0,(t-.32)/2.43)
+    return 1-s*s*s*(10+s*(-15+6*s))
+  }
   document.body.insertAdjacentHTML('beforeend',`
     <div id="controls">
       ${button('home','back','返回首页 · Esc')}
@@ -120,7 +129,13 @@ export function stage(name,labels,start=0){
   }
   addEventListener('fullscreenchange',()=>expanded(!!document.fullscreenElement))
   addEventListener('message',e=>{
-    if(e.source===parent&&e.data?.app==='cai'&&e.data.type==='expanded'){
+    if(e.source!==parent||e.data?.app!=='cai')return
+    if(e.data.type==='present'){
+      state.presented=true
+      body.classList.remove('cued')
+      wake()
+    }
+    if(e.data.type==='expanded'){
       native=!!e.data.native;expanded(!!e.data.on)
     }
   })

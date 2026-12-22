@@ -33,7 +33,12 @@
   </main>
   <div id="launch" hidden>
     <button id="cancel" title="返回首页 · Esc" aria-label="返回首页" data-icon="back"></button>
-    <div role="status"><span></span><i></i></div>
+    <div id="poster" aria-hidden="true">
+      <div id="still"></div>
+      <div id="shade"></div>
+      <div id="titlecard"></div>
+    </div>
+    <output id="notice" role="status"></output>
   </div>
   <script type="module" src="./src/home.mjs"></script>
 </body>

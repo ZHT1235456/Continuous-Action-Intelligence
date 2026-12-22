@@ -72,13 +72,13 @@ async function open(){
       age:driver.plan?(k-driver.plan.stamp)/100:null,contact:hit,interrupted:k<freeze,
       learned:!!driver.plan?.learned?.trafficProb,started:!!received,offroad:road,x:e.x,y:e.y,
       mode:n.mode,passes:n.passes,returns:n.returned,yields:n.yields,cruise:sim.cruise,
-      gap:sim.minGap,session:episode}
+      gap:sim.minGap,trafficGap:sim.trafficGap,session:episode}
   }
   function loop(now){
     if(ui.failed)return
     const elapsed=Math.max(0,Math.min(120,now-previous))
     previous=now
-    if(!ui.paused&&received&&!sim.hit&&!sim.road){
+    if(ui.presented&&!ui.paused&&received&&!sim.hit&&!sim.road){
       time+=elapsed
       while(time>=10&&!sim.hit&&!sim.road){sim.step();time-=10}
     }
@@ -86,6 +86,7 @@ async function open(){
     // The spectator can still orbit without issuing an observation.
     if(ready&&(!ui.paused||ui.dirty)){
       const f=sim.capture()
+      optics.intro=ui.opening(sim.k/100)
       view.render(f,null,[],optics,0)
       ui.paint(info())
 

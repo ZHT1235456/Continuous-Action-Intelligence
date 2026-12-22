@@ -12,7 +12,18 @@ const wait=ms=>page.waitForTimeout(ms)
 const shot=file=>page.screenshot({path:'.cache/'+file+'.png'})
 const check=async(f,pred)=>f.waitForFunction(pred,null,{timeout:30000})
 async function enter(id){
+ await page.locator('#'+id).evaluate(a=>{
+   a.addEventListener('click',()=>{
+     const tile=a.getBoundingClientRect()
+     const style=getComputedStyle(document.getElementById('poster'))
+     const inset=style.clipPath.match(/-?[\d.]+(?=px)/g)?.map(Number)
+     const [top,right=top,bottom=top,left=right]=inset??[]
+     const areas=[tile.top,innerWidth-tile.right,innerHeight-tile.bottom,tile.left]
+     window.openingAligned=[top,right,bottom,left].every((p,i)=>Math.abs(p-areas[i])<3)
+   },{once:true})
+ })
  await page.locator('#'+id).click()
+ assert.ok(await page.evaluate(()=>window.openingAligned),'opening crop must match '+id)
  await page.locator('body.live iframe').waitFor({timeout:30000})
  const f=page.frames().find(x=>x.url().includes(id+'.html'))
  assert.ok(f)
@@ -100,6 +111,9 @@ try{
  await check(f,()=>window.telemetry().t>1.25)
  await shot('小屏驾驶')
  await home(f)
+ await page.emulateMedia({reducedMotion:'reduce'})
+ await page.evaluate(()=>{document.querySelector('#flight').click();document.querySelector('#cancel').click()})
+ await page.waitForFunction(()=>!location.hash&&!document.querySelector('iframe')&&!document.querySelector('#menu').inert)
  assert.deepEqual(errors,[])
  console.log('PASS',target.split('/').at(-1))
 }catch(e){

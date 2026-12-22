@@ -57,15 +57,16 @@ export function jungle(gl,env,seed=forestSeed){
   az-=e.movementX*.005;el=clip(el+e.movementY*.004,-.26,1.4)
  })
  c.addEventListener('wheel',e=>{dist=clip(dist*Math.exp(e.deltaY*.001),.68,3.4)},{passive:true})
- function draw(f){
+ function draw(f,intro=0){
   sync(f.s.p,f.time)
   craft.update(f.s,f.time)
-  const p=vec(f.s.p),heading=f.heading+az,pitch=el-.22*Math.atan(f.s.v[2]/5)
+  const p=vec(f.s.p),heading=f.heading+az-.85*intro,pitch=el-.14*intro-.22*Math.atan(f.s.v[2]/5)
   camera.aspect=c.clientWidth/c.clientHeight
-  const d=dist*Math.max(1,1.1/camera.aspect)
+  camera.fov=62-10*intro
+  const d=dist*(1-.32*intro)*Math.max(1,1.1/camera.aspect)
   camera.position.copy(p).addScaledVector(direction(heading),-d*Math.cos(pitch))
   camera.position.y+=d*Math.sin(pitch)
-  camera.lookAt(p.x,p.y+.171*d,p.z)
+  camera.lookAt(p.x,p.y+(.171-.12*intro)*d,p.z)
   camera.rotateZ(-.018*clip(f.s.acc[1],-3,3))
   camera.updateProjectionMatrix()
   gl.render(scene,camera)

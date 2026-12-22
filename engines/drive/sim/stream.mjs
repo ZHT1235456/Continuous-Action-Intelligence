@@ -6,15 +6,16 @@ import {instruments} from '../vla/control.mjs'
 import {commandFor} from '../vla/action.mjs'
 
 export class Drive {
-  constructor(cruise=13.4,seed=0){
+  constructor(cruise=13.4,seed=0,trafficOptions){
     this.command=commandFor('pass')
-    this.traffic=new AvenueTraffic(seed)
+    this.traffic=new AvenueTraffic(seed,trafficOptions)
     this.driver=new Receiver(64,false,false,'joint')
     this.navigator=new Navigator()
     this.cruise=cruise
     this.e=car(cruise)
     this.path=this.k=this.lateral=0
     this.minGap=Infinity
+    this.trafficGap=Infinity
     this.hit=this.road=false
   }
   instruments(){return instruments(this.e,this.cruise,this.lateral)}
@@ -42,7 +43,11 @@ export class Drive {
     this.navigator.advance(ds*Math.cos(e.psi))
     driver.flow.advance(driver.plan,k,driver.life)
     this.k++
-    for(const actor of this.traffic.at(e.x,this.k*DT)){
+    const actors=this.traffic.at(e.x,this.k*DT)
+    for(const [i,actor] of actors.entries()){
+      for(let j=0;j<i;j++){
+        this.trafficGap=Math.min(this.trafficGap,separation(actor,actors[j]))
+      }
       const gap=separation(e,actor)
       this.minGap=Math.min(gap,this.minGap)
       if(gap<=0)this.hit=true

@@ -47,11 +47,11 @@ async function open(){
     if(ui.failed)return
     const elapsed=Math.min(.12,Math.max(0,(now-clock)/1000))
     clock=now
-    if(!ui.paused){
+    if(!ui.paused&&(!loaded||ui.presented)){
       acc+=elapsed
       while(acc>=dt){pilot.advance(epoch);acc-=dt}
     }
-    if(!ui.fpv)world.draw(pilot.flight)
+    if(!ui.fpv)world.draw(pilot.flight,ui.opening(pilot.flight.time))
     const f=info()
     ui.paint(f)
     if(!loaded&&f.used){loaded=true;ui.ready()}

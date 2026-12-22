@@ -30,6 +30,7 @@ try{
   for(const [id,r] of Object.entries(results)){
    assert.equal(r.contact||r.offroad,false,id+' contact or off road')
    assert.equal(r.t,r.duration,id+' incomplete')
+   assert.ok(r.trafficGap>0,id+' traffic overlap')
   }
   assert.ok(results.cruise.distance>2000&&results.cruise.intersections>=8&&results.cruise.returns>=7)
   assert.ok(results.baseline.passes>0&&results.baseline.yields>0)

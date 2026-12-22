@@ -51,13 +51,21 @@ svg{width:1em;height:1em;flex:none}
 .quiet #controls:has(:focus-visible){opacity:1}
 #toast{position:fixed;left:50%;top:16%;transform:translate(-50%,6px);padding:10px 20px;border-radius:30px;background:#10181bc2;pointer-events:none;opacity:0;transition:.25s}
 #toast.open{transform:translate(-50%,0);opacity:1}
-#curtain{background:#0c1214;z-index:4;pointer-events:none;display:grid;place-items:center;opacity:0;transition:opacity .38s}
-:is(.loading,.switching,.failed) #curtain{opacity:1;pointer-events:auto;transition-duration:.26s}
-.wait{text-align:center;letter-spacing:.16em;font-size:16px}
-.wait i{display:block;margin:22px auto;height:2px;width:132px;background:#ffffff25;overflow:hidden}
-.wait i:before{content:'';height:100%;width:40%;background:var(--gold);display:block;animation:flow 1s ease-in-out alternate infinite}
-@keyframes flow{to{transform:translateX(150%)}}
-body:not(.switching,.loading) .wait i,.failed #actions>:not(#retry){display:none}
+.cued #controls,.cued #hud,.switching #controls,.switching #hud{opacity:0}
+.cued #curtain{visibility:hidden}
+#hud{transition:opacity .48s var(--ease)}
+.cued #controls{transition:none}
+body:not(.cued):not(.loading) #controls{transition-delay:0s}
+#curtain{z-index:4;pointer-events:none;display:grid;place-items:center;opacity:0;background:#0c161c00;transition:opacity .45s,backdrop-filter .55s}
+:is(.loading,.switching,.failed) #curtain{opacity:1;pointer-events:auto;background:#05141a66;backdrop-filter:blur(16px) saturate(.8);transition-duration:.27s}
+.wait{text-align:center;letter-spacing:.2em;font-size:clamp(17px,1.55vw,28px);text-shadow:0 2px 14px #06191c}
+.wait i{display:none}
+.failed #actions>:not(#retry){display:none}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.cued):not(.loading) #reading,body:not(.cued):not(.loading) #monitor{animation:arrive .84s .66s var(--ease) backwards}
+ body:not(.cued):not(.loading) #monitor{animation-delay:.76s}
+ @keyframes arrive{from{opacity:0;transform:translateY(12px)}}
+}
 @media(max-width:750px),(max-height:530px){
  :root{--edge:4vw;--unit:clamp(.5px,1.48vw,.6px);--tool:36px}
  #monitor{width:clamp(144px,29vw,210px)}

@@ -155,7 +155,7 @@ export function vehicle(options={}){
 }
 
 // Distant traffic shares three meshes per body style. Static wheel geometry
-// is baked only for the decorative oncoming lane beyond the median.
+// is baked for oncoming traffic beyond the median.
 const prototypes=new Map()
 export function trafficModel(paint,variant=0){
   variant%=3

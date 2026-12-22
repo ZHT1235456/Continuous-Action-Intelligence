@@ -22,6 +22,7 @@ try{
    const s=await f.evaluate(()=>window.telemetry())
    assert.ok(s.t>=last&&s.session===1&&!s.swapping&&s.distance>=(traces.at(-1)?.distance||0))
    assert.equal(s.contact||s.offroad,false)
+   assert.ok(s.trafficGap>0,'other vehicles overlap')
    traces.push(s)
    if(s.phase[0]!==traces.at(-2)?.phase[0])console.log(s.t.toFixed(1),Math.round(s.distance),s.phase[0],s.used)
    last=s.t
