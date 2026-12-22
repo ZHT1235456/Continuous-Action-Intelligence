@@ -35,6 +35,8 @@ try{
   assert.ok(results.baseline.passes>0&&results.baseline.yields>0)
   assert.equal(results['no-truck'].passes,0)
   assert.equal(results['no-cross'].yields,0)
+  const open=results['empty-junctions']
+  assert.ok(open.yields===0&&open.intersections>=4&&open.returns>=4,'empty junction rollout')
   assert.ok(results.blackout.stopped>1)
  }
 }finally{await browser.close();await vite.close()}
