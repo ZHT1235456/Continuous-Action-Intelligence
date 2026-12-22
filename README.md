@@ -4,13 +4,23 @@
 
 城市道路驾驶和丛林低空飞行共用异步感知与高频控制架构，分别采用车辆连续动作流和四旋翼二阶指令模型。Three.js 负责三维渲染，Web Worker 在本地执行模型推理，Tauri 2 提供 Windows 桌面应用。
 
+## Windows x64 下载
+
+[**下载安装版**](https://github.com/ZHT1235456/Continuous-Action-Intelligence/releases/download/v2.3.0/CAI-2.3.0-Setup.exe) · [**下载免安装版**](https://github.com/ZHT1235456/Continuous-Action-Intelligence/releases/download/v2.3.0/CAI-2.3.0-Portable.exe) · [SHA-256 校验文件](https://github.com/ZHT1235456/Continuous-Action-Intelligence/releases/download/v2.3.0/SHA256SUMS.txt) · [最新 Release](https://github.com/ZHT1235456/Continuous-Action-Intelligence/releases/latest)
+
+当前版本为 [v2.3.0](https://github.com/ZHT1235456/Continuous-Action-Intelligence/releases/tag/v2.3.0)。安装版提供安装向导，免安装版下载后可直接运行。两个版本均依赖 Microsoft Edge WebView2 运行环境，程序尚未进行数字签名。
+
 [软件截图](#软件截图) · [技术原理](#技术原理) · [运行与构建](#运行与构建) · [实验验证](#实验验证) · [工程结构](#工程结构)
 
 ## 软件截图
 
 ![连续动作智能主界面，左侧为无人车自动驾驶，右侧为无人机丛林穿越](docs/home.png)
 
-**图 1　场景选择界面。** 桌面版默认全屏启动。下方截图展示两种场景的运行状态。主画面采用第三人称跟拍，右下角显示实时前视画面。调整跟拍镜头不改变模型的观测方向。
+**图 1　场景选择界面。** 桌面版默认全屏启动。选择场景后，点击右下角的实时前视视频或按 `V`，即可在跟拍与第一人称视角之间切换。
+
+### 城市驾驶
+
+左上角的导航小地图显示沿道路到下一路口的距离和转向指令。进入路口后，导航会预告下一次转向。车辆根据前视画面判断信号灯状态、识别行人并修正转向。
 
 | 白色车身 · 侧面 | 白色车身 · 后侧 |
 |:---:|:---:|
@@ -20,7 +30,7 @@
 
 | 城市道路 · 连续弯道 | 城市道路 · 占道绕行 |
 |:---:|:---:|
-| [![白色溜背无人车沿林荫商业街驶入左弯](docs/bend.png)](docs/bend.png) | [![车辆向左变道绕过作业车](docs/overtake.png)](docs/overtake.png) |
+| [![白色溜背无人车沿林荫商业街驶入左弯](docs/bend.png)](docs/bend.png) | [![车辆接近占道作业车，开始向左变道](docs/overtake.png)](docs/overtake.png) |
 | 车道边线的投影随道路弯曲而变化，车辆据此连续修正前轮转角。 | 弯道尽头出现作业车，车辆在确认左侧可用后变道，越过障碍后回到右道。 |
 
 | 城市道路 · 红灯停车 | 城市道路 · 绿灯礼让 |
@@ -33,9 +43,11 @@
 | [![导航显示左转，路口引导线向左弯曲](docs/left.png)](docs/left.png) | [![车辆沿右转引导线驶入下一条街道](docs/right.png)](docs/right.png) |
 | 首个路口的主路绿灯允许左转，对向车辆在停止线后等候。 | 第二个路口的主路绿灯允许右转，画面右上方的红灯控制横向车流。 |
 
-| 丛林飞行 · 爬升越障 | 丛林飞行 · 指令切换 |
+### 丛林飞行
+
+| 丛林飞行 · 林间穿行 | 丛林飞行 · 指令切换 |
 |:---:|:---:|
-| [![四旋翼在倒木前爬升，左下角显示高度和速度](docs/forest.png)](docs/forest.png) | [![飞行界面展开穿越丛林、林下慢行和高位穿行三个选项](docs/flight-commands.png)](docs/flight-commands.png) |
+| [![四旋翼在林间穿行，左下角显示高度和速度](docs/forest.png)](docs/forest.png) | [![飞行界面展开穿越丛林、林下慢行和高位穿行三个选项](docs/flight-commands.png)](docs/flight-commands.png) |
 | 飞行器同时调整航向和高度，避开树干与倒木。 | 飞行过程中可切换穿行指令，观察速度和高度的变化。 |
 
 ## 技术原理
