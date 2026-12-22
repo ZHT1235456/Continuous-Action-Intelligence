@@ -33,7 +33,7 @@ function roadShader(material,surface){
       .replace('#include <map_fragment>',`
         #include <map_fragment>
         vec2 p=vRoad.xz;
-        float junction=1.-smoothstep(5.4,6.2,abs(mod(p.y+crossing+128.,256.)-128.));
+        float junction=1.-smoothstep(5.4,6.2,abs(p.y+crossing));
         float lane=p.x+step(p.x,-6.22)*8.84;
         float border=min(abs(abs(p.x+6.22)-.77),abs(abs(p.x+6.22)-8.08));
         float gutter=(1.-smoothstep(.03,.63,border))*(1.-junction);
@@ -130,7 +130,7 @@ const paint=0xecebdc, yellow=0xf0b649
 export function roadway(group,b,c,open,intervals){
   const road=new T.Group()
   group.add(road)
-  const surface={evening:{value:0},intensity:{value:0},crossing:{value:c??-1000},
+  const surface={seconds:{value:0},evening:{value:0},intensity:{value:0},crossing:{value:c??-1000},
     weather:{value:blockNoise},reflection:{value:null},mirrorMatrix:{value:new T.Matrix4()}}
   Object.assign(group.userData,{road,surface})
   const tar=new T.MeshStandardMaterial({map:maps.tarmac,normalMap:maps.tarmacN,
@@ -176,6 +176,48 @@ export function roadway(group,b,c,open,intervals){
     for(let j=0;j<2;j++)b.paint(yellow,-6.22+dir*34,.021,c+.17-j*.34,45,.098)
     for(let i=0;i<3;i++)b.paint(paint,dir===1?-1.8:-10.64,.022,c-2.6+i*2.68,.105,.86)
   }
+}
+
+// Reuse the street's planar reflection target for the river. Rendering the
+// water inside the road group keeps it out of the mirror pass itself.
+export function river(group,x,s,w,d){
+  const {road,surface}=group.userData
+  const mat=flat(0x225c69)
+  mat.onBeforeCompile=shader=>{
+    Object.assign(shader.uniforms,surface)
+    shader.vertexShader='varying vec3 riverPos;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+      #include <begin_vertex>
+      riverPos=(modelMatrix*vec4(position,1.)).xyz;
+    `)
+    shader.fragmentShader=`
+      varying vec3 riverPos;
+      uniform float seconds;
+      uniform float intensity;
+      uniform mat4 mirrorMatrix;
+      uniform sampler2D reflection;
+      uniform sampler2D weather;
+      float wave(vec2 p){return texture2D(weather,p*.00390625).r-.5;}
+    `+shader.fragmentShader.replace('#include <opaque_fragment>',`
+      vec2 p=riverPos.xz;
+      vec2 drift=seconds*vec2(.37,.61);
+      float swell=wave(p*vec2(.71,2.32)-drift);
+      float ripple=wave(p*vec2(2.3,9.)+drift*1.57+swell*.6);
+      float chop=wave(p*vec2(7.,18.)-drift*2.4);
+      float n=.55*swell+.63*ripple+.31*chop;
+      float grazing=1.-abs(normalize(cameraPosition-riverPos).y);
+      vec3 sky=vec3(.31,.49,.57);
+      if(intensity>0.){
+        vec4 proj=mirrorMatrix*vec4(riverPos.x,0.,riverPos.z,1.);
+        vec2 uv=proj.xy/proj.w*.5+.5+vec2(.014*ripple,.07*n);
+        vec3 reflected=texture2D(reflection,clamp(uv,.001,.999)).rgb;
+        sky=mix(sky,reflected,smoothstep(0.,.045,min(uv.x,1.-uv.x)));
+      }
+      outgoingLight=mix(vec3(.022,.123,.157),sky,clamp(.25+.53*pow(grazing,4.)+.26*n,.15,.82));
+      outgoingLight+=vec3(.47,.52,.48)*smoothstep(.34,.57,n);
+      #include <opaque_fragment>
+    `)
+  }
+  sticker(road,mat,x,-.07,-s,w,d,-Math.PI/2)
 }
 
 export function pathPaving(group,x,s,w,d){

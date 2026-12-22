@@ -26,12 +26,17 @@ try{
    traces.push(s)
    if(s.phase[0]!==traces.at(-2)?.phase[0])console.log(s.t.toFixed(1),Math.round(s.distance),s.phase[0],s.used)
    last=s.t
-   const image=s.t>3.2&&s.x<48?'pass':s.x>115&&s.x<145&&s.yields>0?'yield':s.x>147&&s.x<157?'cross':s.x>253&&s.x<259?'boundary':s.x>211&&s.x<220?'straight':null
+   const image=s.t>3.2&&s.x<48?'pass':
+     s.t>14.71&&s.t<15.6&&s.light==='red'?'yield':s.light==='red'&&s.speed<.2?'stop':
+     s.light==='green'&&s.x>143&&s.x<149?'cross':s.x>253&&s.x<259?'boundary':
+     s.x>153&&s.x<159?'water':s.x>204&&s.x<220?'straight':
+     s.x>512&&s.x<523?'brick':s.x>745&&s.x<755?'bridge':null
    if(image&&!show.has(image)){show.add(image);await page.screenshot({path:'.cache/'+image+'.png'})}
  }
  const final=traces.at(-1)
  fs.writeFileSync('.cache/live.json',JSON.stringify(traces))
  console.log(final)
- assert.ok(final.t>=duration&&final.distance>260&&final.returns>=1&&final.yields>=1)
+ assert.ok(final.t>=duration&&final.distance>260&&final.returns>=1&&final.stops>=1&&final.releases>=1&&final.redEntries===0)
+ assert.ok(traces.some(s=>s.light==='red'&&s.speed<.2&&s.stopLine>0))
  assert.deepEqual(errors,[])
 }finally{await browser.close()}

@@ -53,25 +53,28 @@ async function open(){
     blind:()=>false,
     capture(stamp,canvas,started){
       sensor.drawImage(canvas,0,0)
-      const rgb=reader.read(canvas)
+      const rgb=reader.read(canvas),sky=reader.sky(canvas)
       pending=true;submit=started
       next=(Math.floor(stamp/PERIOD)+1)*PERIOD
-      worker.postMessage({stamp,rgb,ego:sim.instruments(),command:sim.command},[rgb.buffer])
+      worker.postMessage({stamp,rgb,sky,ego:sim.instruments(),command:sim.command},[rgb.buffer,sky.buffer])
     }
   })
   function info(){
     const {k,e,path,driver,hit,road,navigator:n}=sim
     const phase=hit?['发生接触','brake']:road?['驶出车道','brake']:k<freeze?['视频中断','eye']:
       !driver.count?['等待画面','road']:k-driver.plan.stamp>=driver.life?['保护制动','brake']:
+      n.light.hold?(n.light.color==='amber'?['黄灯减速','brake']:e.v<.17?['红灯等候','pause']:['红灯减速','brake']):
       n.yielding?['路口让行','brake']:e.v<.17?['停车等候','pause']:
       n.mode==='pass'?(e.y<3.15?['向左变道','turn']:['绕过障碍','road']):
       n.mode==='return'?['返回右道','turn']:
+      n.light.color==='green'&&n.light.distance<34?['绿灯通行','road']:
       n.junction!==null&&n.junction<30?['路口通行','road']:
       e.a<-3.6?['紧急制动','brake']:e.a<-.58?['减速让行','brake']:e.a>.52?['加速行驶','road']:['车道保持','road']
     return {t:k/100,phase,distance:path,speed:e.v*3.6,scene:'avenue',used:driver.count,
       age:driver.plan?(k-driver.plan.stamp)/100:null,contact:hit,interrupted:k<freeze,
       learned:!!driver.plan?.learned?.trafficProb,started:!!received,offroad:road,x:e.x,y:e.y,
       mode:n.mode,passes:n.passes,returns:n.returned,yields:n.yields,cruise:sim.cruise,
+      light:n.light.color,stopLine:n.light.distance,stops:n.light.stops,releases:n.light.releases,redEntries:sim.redEntries,
       gap:sim.minGap,trafficGap:sim.trafficGap,session:episode}
   }
   function loop(now){

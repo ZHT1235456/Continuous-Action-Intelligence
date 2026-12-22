@@ -1,3 +1,5 @@
+import {district,landmarks} from './districts.mjs'
+import {installLights} from './signals.mjs'
 import {hasWalkway,PEDESTRIAN_HALF,RAMP,LEVEL} from './crosswalk.mjs'
 import {streetFurniture} from './streetscape.mjs'
 import * as T from 'three'
@@ -8,14 +10,18 @@ import {roadway,pathPaving} from './road.mjs'
 import {rng} from '../sim/math.mjs'
 export {skyline} from './architecture.mjs'
 
-const signMap=texture(1280,412,(g,w,h)=>{
+const signs=new Map()
+function signMap([cn,en]=['滨河大道','RIVERSIDE AVE']){
+  if(!signs.has(cn))signs.set(cn,texture(1280,412,(g,w,h)=>{
   g.fillStyle='#0c5c67';g.fillRect(0,0,w,h)
   g.strokeStyle='#e8fffc';g.lineWidth=9;g.strokeRect(14,14,w-28,h-28)
   g.fillStyle='#f7fff7';g.textAlign='center';g.textBaseline='middle'
-  g.font='600 139px "Microsoft YaHei",sans-serif';g.fillText('滨 河 大 道',506,147)
-  g.font='bold 76px "Segoe UI",sans-serif';g.fillText('RIVERSIDE  AVE',506,301)
+  g.font='600 139px "Microsoft YaHei",sans-serif';g.fillText([...cn].join(' '),506,147,880)
+  g.font='bold 76px "Segoe UI",sans-serif';g.fillText(en,506,301,875)
   g.lineWidth=34;g.beginPath();g.moveTo(1041,328);g.lineTo(1041,87);g.lineTo(948,183);g.moveTo(1041,87);g.lineTo(1134,183);g.stroke()
-})
+}))
+  return signs.get(cn)
+}
 const pedestrian=texture(512,512,(g,w,h)=>{
   g.fillStyle='#f7f5eb';g.fillRect(0,0,w,h);g.fillStyle='#155e96';g.fillRect(9,9,w-18,h-18)
   g.beginPath();g.moveTo(256,23);g.lineTo(486,459);g.lineTo(26,459);g.fillStyle='#f7f5eb';g.fill()
@@ -27,7 +33,7 @@ const pedestrian=texture(512,512,(g,w,h)=>{
   for(let j=0;j<6;j++)g.fillRect(97+54*j,410,35,17)
 })
 
-function gantry(group,s){
+function gantry(group,s,name){
   const gate=new T.Group(),frame=metal(0x646c6b,.45,.67),back=lam(0x324842)
   gate.position.z=-s
   post(gate,frame,[2.55,.14,0],[2.55,7.12,0],.124,.084,16)
@@ -39,7 +45,7 @@ function gantry(group,s){
   for(let i=0;i<8;i++)post(gate,frame,[2.53-i*.70,i%2?7.02:6.41,0],[1.83-i*.70,i%2?6.41:7.02,0],.027)
   post(gate,frame,[2.51,5.73,0],[1.15,6.4,0],.052)
   block(gate,back,-1.19,6.70,.052,4.15,1.35,.113,.028)
-  sticker(gate,lam(0xffffff,{map:signMap,emissive:0x39635c,emissiveIntensity:.18}),-1.19,6.70,.113,4.1,1.31)
+  sticker(gate,lam(0xffffff,{map:signMap(name),emissive:0x39635c,emissiveIntensity:.18}),-1.19,6.70,.113,4.1,1.31)
   for(let j=0;j<4;j++)block(gate,frame,-2.88+1.1*j,6.7,-.096,.064,1.29,.112)
   consolidate(gate)
   group.add(gate);group.userData.gantries.push(gate)
@@ -90,10 +96,11 @@ function drains(b,edge,s,side){
   b.trim(0x1d2022,x,.013,-s,.318,.019,.747,0,0,0,false)
   for(let j=0;j<12;j++)b.trim(0x54524c,x,.025,-s-.347+j*.063,.292,.01,.031,0,0,0,false)
 }
-function curb(group,b,x,side,a,end){
+function curb(group,b,x,side,a,end,narrow=false){
   const len=end-a,s=(a+end)*.5
-  pathPaving(group,x+side*5.49,s,10.84,len)
-  b.box(0x777775,x+side*5.5,.031,-s,10.69,.19,len,0,0,0,false)
+  const width=narrow?4.35:10.84
+  pathPaving(group,x+side*(width*.5+.07),s,width,len)
+  b.box(0x777775,x+side*(width*.5+.08),.031,-s,width-.15,.19,len,0,0,0,false)
   b.add('stone',0xf5f7f9,x+side*.051,.068,-s,.233,.196,len)
   b.box(0x48494a,x-side*.076,.013,-s,.052,.015,len,0,0,0,false)
   b.box(0xbda36b,x+side*3.33,.137,-s,.34,.012,len,0,0,0,false)
@@ -197,7 +204,8 @@ export function city(config){
   Object.assign(group.userData,{walls:[],lamps:[],gantries:[]})
   b.define('walk',new T.PlaneGeometry(),lam(0xffffff,{map:pedestrian}))
   b.define('stone',new T.BoxGeometry(),masonry('stone',3.24),{cell:65,max:212})
-  const plants=plantings(b),props=streetFurniture(group,b)
+  const profile=config.index===undefined?null:district(config.index)
+  const plants=plantings(b,profile),props=streetFurniture(group,b)
   const c=config.scene==='cross'?config.marker+1.775:null
   const occluded=hasWalkway(config.scene)
   const open=(s,span=0)=>c!==null&&Math.abs(s-c)<6.4+span
@@ -209,13 +217,18 @@ export function city(config){
   const curbs=occluded?[[0,walk-PEDESTRIAN_HALF],[walk+PEDESTRIAN_HALF,256]]:intervals
   for(const [a,end] of curbs){
     median(b,plants,a,end,r)
-    for(const side of [1,-1])curb(group,b,side>0?1.89:-14.33,side,a,end)
+    for(const side of [1,-1])curb(group,b,side>0?1.89:-14.33,side,a,end,profile?.shore(side,(a+end)/2))
   }
   for(const side of [1,-1]){
     const edge=side>0?1.89:-14.33
     for(let i=0;i<27;i++){
       const s=i*9.35+3.1+side*1.65
-      if(!free(s,3.3))flowerbed(b,plants,edge+side*1.253,s,r,i)
+      if(profile?.shore(side,s)){
+        if(i%4===2)lamp(group,b,edge,s,side)
+        if(i%5===3)furniture(b,edge+side*1.6,s,side)
+        continue
+      }
+      if(!free(s,3.3)&&(!profile?.old||i%2===1))flowerbed(b,plants,edge+side*1.253,s,r,i)
       if(free(s+3.82,1.75))continue
       if(i%3===0)lamp(group,b,edge,s+3.82,side)
       if((i%12===4||i%12===11)&&!free(s+3.93,2.34))props.bikes(edge,side,s+4.633,i)
@@ -224,13 +237,18 @@ export function city(config){
       if(i%6===1)for(let j=0;j<3;j++)bollard(b,edge+side*.362,s+3.1+j*1.44)
     }
   }
-  boulevard(group,b,plants,open,c,walk,config.variant??0)
+  boulevard(group,b,plants,open,c,walk,config.variant??0,profile)
   if(c!==null)crossing(group,b,plants,c,r)
   if(occluded){
     for(const side of [-1,1])curbCut(group,b,side>0?1.89:-14.33,side,walk)
     screen(b,walk);props.busShelter(walk)
   }
-  for(const s of [84,216])if(!free(s,14))gantry(group,s)
+  if(profile){
+    landmarks(b,profile)
+    if(!profile.bridge&&!profile.park&&!profile.harbor)gantry(group,65+profile.seed%22,profile.name)
+    if(profile.wheel||profile.park)gantry(group,233,district(profile.index+1).name)
+  }else for(const s of [84,216])if(!free(s,14))gantry(group,s)
+  if(config.index!==undefined)installLights(group,c,config.index)
   b.flush()
   // All geometry in this group is stationary throughout a trace.
   group.traverse(m=>{m.updateMatrix();m.matrixAutoUpdate=false})

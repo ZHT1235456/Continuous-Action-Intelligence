@@ -127,6 +127,7 @@ function batches(group,b){
   }
   for(let j=0;j<8;j++){
     const sign=shopAtlas.clone()
+    sign.userData.local=true
     sign.offset.set(.001,1-(j+1)/8+.002);sign.repeat.set(.998,.121)
     const face=lam(0xbac1be,{map:sign,emissiveMap:sign,emissive:0xffecd9})
     Object.assign(face.userData,{day:.32,dusk:1.55})
@@ -290,7 +291,7 @@ function arcade(b,plants,s,edge){
   for(let j=0;j<5;j++)b.box(0xc1bdb1,edge-12.6,4.24+j*3.066,-s,14.66,.298,22.8)
   for(let j=-5;j<=5;j++)b.add('stone',0xb6aea4,edge-5.83,10.29,-s+j*2.153,.38,12.18,.165)
 }
-export function boulevard(group,b,plants,open,c,walk=null,variant=0){
+export function boulevard(group,b,plants,open,c,walk=null,variant=0,profile=null){
   batches(group,b)
   const r=rng(9352+variant)
   for(const side of [1,-1]){
@@ -299,26 +300,34 @@ export function boulevard(group,b,plants,open,c,walk=null,variant=0){
     for(let i=0;i<10;i++){
       const s=i*25.6+12.8
       if(open(s,13.1)||(side<0&&walk!==null&&Math.abs(s-walk)<23.73))continue
-      if(i%6===5){
+      if(profile?.shore(side,s)||(profile?.old&&side>0&&Math.abs(s-c+35)<18))continue
+      const grove=profile?.openLand(side,s)
+      if(grove||(profile?!profile.tech&&r()<.11:i%6===5)){
+        if(grove){
+          b.box(0x637846,edge+side*34,.03,-s,49,.2,25.6)
+          for(let j=0;j<13;j++)plants.tree(edge+side*(12+32*r()),s+(r()-.5)*20,.13,7+10*r())
+        }
         const x=edge+side*13
         b.box(0x475234,x,.139,-s,14,.203,23.83)
         for(let j=0;j<9;j++)plants.tree(x+(r()-.5)*10.3,s+(r()-.5)*19.9,.236,6.94+r()*4.8)
         for(let j=0;j<39;j++)plants.bush(edge+side*(6.1+r()*1.16),s+r()*22-11,.241,.74+r()*.82)
       }else{
-        const kind=[0,4,1,3,2,5,4,0,5,2,3,1,2,0,3,1][side>0?i:15-i]
-        const fl=[4,6,9,4,11,7][kind]+Math.floor(r()*3)
+        const kind=profile?profile.old?(r()<.58?0:3):profile.tech?(r()<.52?1:5):Math.floor(6*r()):[0,4,1,3,2,5,4,0,5,2,3,1,2,0,3,1][side>0?i:15-i]
+        const fl=profile?profile.height+Math.floor((r()-.28)*(profile.old?4:9)):[4,6,9,4,11,7][kind]+Math.floor(r()*3)
         const w=20.4+r()*4.22
         const x=edge+side*(5.92+r()*1.88)
-        building(b,x,s,side,kind,fl,w,12.29+r()*5.47,i,r)
+        building(b,x,s,side,kind,fl,w,12.29+r()*5.47,profile?i+Math.floor(r()*8):i,r)
       }
     }
     for(let i=0;i<13;i++){
       const x=side*(32+31*r())-5,s=i*19.68+9.84
       if(c!==null&&Math.abs(s-c)<19.1)continue
-      tower(b,x,-s,26+r()*55,13.1+r()*14,14+r()*8,i)
+      if(profile?.openLand(side,s)||profile?.old&&i%4!==0)continue
+      tower(b,x,-s,(profile?.tech?45:26)+r()*55,13.1+r()*14,14+r()*8,i)
     }
   }
   if(c!==null)for(const side of [-1,1])for(const dir of [-1,1]){
+    if(profile?.openLand(side,c-dir*24)||profile?.old)continue
     for(let j=0;j<3;j++){
       const x=-6.22+side*(26+24*j)
       tower(b,x,-c+dir*(22+j*4),14+23*r(),19.7,18,j+2)

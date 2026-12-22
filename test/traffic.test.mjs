@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {AvenueTraffic,FLEET_SIZE,BLOCK,JUNCTION} from '../engines/drive/sim/avenue.mjs'
+import {AvenueTraffic,FLEET_SIZE,BLOCK} from '../engines/drive/sim/avenue.mjs'
+import {localJ} from '../engines/drive/sim/route.mjs'
 import {DT,separation} from '../engines/drive/sim/physics.mjs'
 
 test('two projections at the same instant do not advance, clone or replace traffic',()=>{
@@ -13,13 +14,15 @@ test('two projections at the same instant do not advance, clone or replace traff
   assert.deepEqual(frame,saved)
 })
 
-test('the script removes the intersection reservation together with the cross car',()=>{
+test('a red light stops oncoming traffic even when cross traffic is disabled',()=>{
   const road=new AvenueTraffic(0,{cross:false})
+  let stopped=false
   for(let k=0;k<2400;k++){
     const actors=road.at(11*k*DT,k*DT)
     assert.ok(actors.every(a=>a.kind!=='cross'))
-    for(const a of actors)if(a.kind==='opposing')assert.ok(a.vx<-10)
+    for(const a of actors)if(a.kind==='opposing'&&Math.abs(a.vx)<.1)stopped=true
   }
+  assert.ok(stopped)
 })
 
 test('oncoming traffic follows, queues and clears both cross directions without interpenetration',()=>{
@@ -38,8 +41,8 @@ test('oncoming traffic follows, queues and clears both cross directions without 
         const car=actors[i]
         if(car.kind==='cross'){
           directions.add(Math.sign(car.vy))
-          assert.ok(Math.abs(car.x%BLOCK-JUNCTION)+car.hw<6.1)
-          assert.equal(Math.sign(car.x%BLOCK-JUNCTION),Math.sign(car.vy))
+          assert.ok(Math.abs(car.x%BLOCK-localJ(Math.floor(car.x/BLOCK)))+car.hw<6.1)
+          assert.equal(Math.sign(car.x%BLOCK-localJ(Math.floor(car.x/BLOCK))),Math.sign(car.vy))
         }
         for(let j=0;j<i;j++){
           const other=actors[j]

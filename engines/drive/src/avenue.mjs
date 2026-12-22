@@ -1,38 +1,67 @@
 import * as T from 'three'
 import {city} from './city.mjs'
-import {BLOCK, JUNCTION} from '../sim/avenue.mjs'
+import {BLOCK,localJ} from '../sim/route.mjs'
+import {hash} from '../sim/math.mjs'
 
-// Only three blocks are resident. Relocate a block after it is outside
-// both the chase camera and the front frustum. The car never teleports.
+// Keep three cells around the camera. Reclaim GPU instance buffers as
+// well as cell-local geometry and materials. Texture atlases are shared.
+function retire({tile,road}){
+  const geometry=new Set(),materials=new Set()
+  for(const group of [tile,road]){
+    group.removeFromParent()
+    group.traverse(m=>{
+      if(m.isInstancedMesh)m.dispose()
+      if(m.geometry&&!m.geometry.userData.shared)geometry.add(m.geometry)
+      if(m.material&&!m.material.userData.shared)materials.add(m.material)
+    })
+  }
+  for(const g of geometry)g.dispose()
+  for(const m of materials){
+    for(const map of [m.map,m.normalMap])if(map?.userData.local)map.dispose()
+    m.dispose()
+  }
+}
+
 export function avenue(){
   const group=new T.Group(),road=new T.Group(),tiles=[],walls=[],gantries=[]
   group.add(road)
-  let surface,tar
-  for(let i=0;i<3;i++){
-    const tile=city({scene:'cross',marker:JUNCTION-1.775,variant:i*19})
+  function generate(index){
+    const tile=city({scene:'cross',marker:localJ(index)-1.775,index,variant:hash(index)})
     const meta=tile.userData
-    tiles.push({tile,road:meta.road})
+    for(const m of meta.walls)m.emissiveIntensity=m.userData.day??0
     group.add(tile);road.add(meta.road)
-    surface??=meta.surface
-    tar??=meta.road.children[0].material
-    for(const slab of meta.road.children)slab.material=tar
-    walls.push(...meta.walls)
-    gantries.push(...meta.gantries)
+    // Reflection and lighting uniforms are global. Paint and gutter wear
+    // reference the actual station of this cell's junction.
+    const shared=group.userData.surface??={...meta.surface}
+    for(const key of Object.keys(shared))if(key!=='crossing')meta.surface[key]=shared[key]
+    meta.surface.crossing.value+=index*BLOCK
+    for(const obj of [tile,meta.road]){
+      obj.position.z=-BLOCK*index
+      obj.updateMatrix()
+    }
+    for(const gate of meta.gantries)gate.userData.station=index*BLOCK-gate.position.z
+    return {tile,index,road:meta.road}
   }
   let anchor
-  group.userData={road,tiles,surface,walls,gantries,lamps:[],place(x){
+  group.userData={road,tiles,walls,gantries,lamps:[],place(x,t){
     const start=Math.floor((x-94)/BLOCK)
-    if(anchor===start)return
-    for(let n=start;n<start+3;n++){
-      const slot=tiles[(n%3+3)%3]
-      for(const obj of [slot.tile,slot.road]){
-        obj.position.z=-BLOCK*n
-        obj.updateMatrix()
+    if(anchor!==start){
+      for(let n=start;n<start+3;n++){
+        const slot=(n%3+3)%3
+        if(tiles[slot]?.index===n)continue
+        if(tiles[slot])retire(tiles[slot])
+        tiles[slot]=generate(n)
       }
-      for(const gate of slot.tile.userData.gantries)gate.userData.station=n*BLOCK-gate.position.z
+      walls.length=gantries.length=0
+      for(const {tile} of tiles){
+        walls.push(...tile.userData.walls)
+        gantries.push(...tile.userData.gantries)
+      }
+      anchor=start
     }
-    anchor=start
+    group.userData.surface.seconds.value=t
+    for(const {tile} of tiles)tile.userData.tick(t)
   }}
-  group.userData.place(0)
+  group.userData.place(0,0)
   return group
 }

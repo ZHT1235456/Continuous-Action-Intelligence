@@ -1,3 +1,4 @@
+import {LightTrack} from './light-track.mjs'
 import {LANE} from '../sim/physics.mjs'
 import {clamp} from '../sim/math.mjs'
 
@@ -18,9 +19,11 @@ export class Navigator {
     this.yielding=false
     this.passes=0
     this.yields=0
+    this.light=new LightTrack()
     this.returned=0
   }
   advance(ds){
+    this.light.advance(ds)
     if(this.range!==null)this.range-=ds
     if(this.recheck!==null)this.recheck-=ds
     if(this.junction!==null)this.junction-=ds
@@ -30,7 +33,13 @@ export class Navigator {
     const [truck,lead,left,ped,cross,,junction]=objects
     const {v,vy,lateral:y,cruise}=ego
     const latency=v*age
-    const obstacle=truck.p>.83&&truck.d<63
+    const pair=plan.visual.light
+    // A visible service vehicle carries a flashing arrow at roof height.
+    // Mask ambiguous new amber observations during the close pass.
+    const arrow=pair?.color==='amber'&&truck.p>.72&&truck.d<35&&this.light.distance===null
+    this.light.observe(arrow?null:pair,v,latency)
+    const board=plan.visual.board&&this.mode==='keep'&&truck.p>.54&&truck.d<36&&Math.abs(truck.lateral)<1.6
+    const obstacle=truck.p>.83&&truck.d<63||board
     if(obstacle&&this.mode==='keep'){
       this.truck=Math.min(5,this.truck+1)
       this.range=truck.d-latency
@@ -76,11 +85,16 @@ export class Navigator {
         this.junction+=.25*(d-this.junction)
     }else this.approach=Math.max(0,this.approach-1)
     if(this.junction!==null&&this.junction<-9)this.junction=null
-    const nearby=this.junction!==null&&this.junction<41&&this.junction>2.2
+    // Bridge cables and shadows may resemble zebra stripes. Check the
+    // estimated junction against the independent height of the lamp pair.
+    const bar=this.light.distance??plan.visual.light?.d
+    const nearby=this.junction!==null&&this.junction<41&&this.junction>2.2&&
+      (bar===undefined||bar<32&&Math.abs(this.junction-bar-8.88)<9)
     // The classifier often sees distant oncoming traffic through a junction.
     // Confirm the crossing at high confidence, then retain weaker detections.
     const entering=road.motion>=7&&road.occupancy>=26&&cross.p>.78
-    const occupied=road.occupancy>=29&&cross.p>.84
+    const occupied=road.occupancy>=29&&cross.p>.84&&
+      (bar===undefined||Math.abs(cross.lateral)<3.6||road.motion>=6)
     // Very close to the crosswalk, a bar leaving the field of view can
     // mimic a dark moving edge. Confirm a weak first hit there across
     // two frames. Strong occupancy and an active yield bypass this check.
@@ -112,13 +126,19 @@ export class Navigator {
       const a=plan.z[j*2]*7,side=plan.z[j*2+1]*2
       const accel=clamp(1.25*(speed-v),-3.1,2.34)
       let demand=accel+.26*clamp(a-accel,-1.25,1.1)
+      if(this.light.hold)demand=this.light.limit(v)
       if(leadThreat||pedestrian)demand=Math.min(demand,a)
       if(this.yielding||block){
         const room=Math.max(.8,(block?this.range:this.junction)-8.8-.24*v)
         demand=Math.min(demand,-v*v/(2*room),.6*a)
       }
-      if(this.mode==='pass'&&y<2.54&&this.range<15)
-        demand=Math.min(demand,-v*v/(2*Math.max(.5,this.range-6)))
+      if(this.mode==='pass'&&y<2.54&&this.range<15){
+        // A car at rest cannot move sideways. Once the two body widths
+        // clear, allow a walking-speed finish to the lateral manoeuvre.
+        const free=y>2.23&&!this.laneBusy&&!leadThreat&&!pedestrian&&!this.yielding&&!this.light.hold
+        const floor=free?1.25:0
+        demand=Math.min(demand,(floor*floor-v*v)/(2*Math.max(.5,this.range-6)))
+      }
       plan.z[j*2]=clamp(demand,-8.45,2.52)/7
       plan.z[j*2+1]=(steering+.1*clamp(side-steering,-1,1))/2
     }

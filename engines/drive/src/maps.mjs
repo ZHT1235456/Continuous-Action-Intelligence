@@ -4,6 +4,7 @@ export const maps={}
 // One shared texture source, independent material transforms.
 export function repeat(id,u,v,ox=0,oy=0){
   const t=maps[id].clone()
+  t.userData.local=true
   t.repeat.set(u,v)
   t.offset.set(ox,oy)
   return t

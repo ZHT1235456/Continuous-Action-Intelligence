@@ -6,6 +6,7 @@
   {"duration":42,"caseName":"no-truck","file":"no-truck"},
   {"duration":55,"gap":2.4,"pace":11,"file":"dropout"},
   {"duration":55,"delay":7,"seed":1,"pace":14.8,"file":"fast"},
+  {"duration":32,"gap":22.2,"file":"signal-gap"},
   {"duration":8,"caseName":"blind","file":"blackout"},
   {"duration":165,"delay":5,"seed":2,"pace":14.8,"file":"alternate"}
 ]

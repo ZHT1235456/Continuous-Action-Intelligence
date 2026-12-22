@@ -1,3 +1,4 @@
+import {ROI,serviceBoard,signalFromPixels} from './lamps.mjs'
 import {roadFrames} from './road-image.mjs'
 import {eyeNet} from './eye.mjs'
 import {walkNet,crossingEvidence,approach} from './walk.mjs'
@@ -35,7 +36,10 @@ function cameraHealth(rgb){
 export const sensorKeys=['command','ego','rgb','stamp']
 export const instrumentKeys=['a','cruise','lateral','v','vy']
 export function checkPacket(packet){
-  if(!packet||Object.keys(packet).sort().join()!==sensorKeys.join())throw Error('Invalid camera interface')
+  const keys=packet?.sky===undefined?sensorKeys:['command','ego','rgb','sky','stamp']
+  if(!packet||Object.keys(packet).sort().join()!==keys.join())throw Error('Invalid camera interface')
+  if(packet.sky!==undefined&&(!(packet.sky instanceof Uint8ClampedArray)||packet.sky.length!==ROI.w*ROI.h*4))
+    throw Error('Invalid upper camera crop')
   const {ego,rgb,command,stamp}=packet
   if(!ego||Object.keys(ego).sort().join()!==instrumentKeys.join()||!instrumentKeys.every(k=>Number.isFinite(ego[k])))
     throw Error('Invalid odometry')
@@ -94,7 +98,7 @@ export function createBrain(engines=makeEngines(),{repeatFrame=false,motion=true
         if(!locked||Math.abs(z[i+1])<.035)z[i+1]=0
       }
       const id=lang.index
-      const visual={road:road(rgb,stamp,ego,objects),stamp,tag,frames:clip.count,objects,crossing,velocity,speed:clip.speed,brake:image.brake,
+      const visual={light:signalFromPixels(packet.sky),board:serviceBoard(packet.sky),road:road(rgb,stamp,ego,objects),stamp,tag,frames:clip.count,objects,crossing,velocity,speed:clip.speed,brake:image.brake,
         lang:COMMANDS[id].id,confidence:lang.p[id],commit,locked,command,call:++count,
         rawA:rawZ[0]*7,rawVy:rawZ[1]*2,first}
       prev=stamp

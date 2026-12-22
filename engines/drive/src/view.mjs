@@ -105,7 +105,7 @@ export function setupView(container,marker,video,lens=null) {
   function world(f) {
     const {e,k}=f
     const t=k/100
-    if(config.continuous){street.userData.place(e.x);distant.position.z=-e.x}
+    if(config.continuous){street.userData.place(e.x,t);distant.position.z=-e.x}
     pose(ego,e,t)
     lightRig.update(f)
     const walk=hasWalkway(config.scene)

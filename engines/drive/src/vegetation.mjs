@@ -220,14 +220,14 @@ function makeTemplates(){
   }
   return defs
 }
-export function plantings(b){
+export function plantings(b,profile){
   if(!templates)templates=makeTemplates()
   for(const def of templates)b.define(...def)
-  const r=rng(470330)
+  const r=rng(470330+(profile?.seed??0))
   function tree(x,s,y,h,scale=1,species=r()<.72?0:1){
     const yaw=6.28*r()
     const size=h/7.83,wide=size*scale
-    const color=new T.Color(species?0x9eb6a1:0xb1b894).multiplyScalar(species?.82+r()*.42:.817+r()*.65)
+    const color=new T.Color(profile?.old?(species?0xffac3c:0xf87629):profile?.park?0x90ce84:species?0x9eb6a1:0xb1b894).multiplyScalar(species?.82+r()*.42:.817+r()*.65)
     for(const f of [0,1]){
       b.add((species?'ash':'oak')+f,0xffffff,x,y,-s,wide,size,wide,yaw)
       b.add((species?'sprays':'canopy')+f,color,x,y,-s,wide,size,wide,yaw)

@@ -1,4 +1,5 @@
 import {car,integrate,separation,outside,DT} from './physics.mjs'
+import {center,STOP,lights,BLOCK} from './route.mjs'
 import {AvenueTraffic} from './avenue.mjs'
 import {Receiver} from '../flow/control.mjs'
 import {Navigator} from '../flow/navigate.mjs'
@@ -14,6 +15,8 @@ export class Drive {
     this.cruise=cruise
     this.e=car(cruise)
     this.path=this.k=this.lateral=0
+    this.redEntries=0
+    this.entries=[]
     this.minGap=Infinity
     this.trafficGap=Infinity
     this.hit=this.road=false
@@ -35,7 +38,7 @@ export class Drive {
   step(){
     const {driver,e,k}=this
     if(this.hit||this.road)return
-    const v=e.v
+    const v=e.v,front=e.x+e.hl
     integrate(e,driver.sample(e,k))
     this.lateral+=e.vy*DT
     const ds=(v+e.v)*.5*DT
@@ -43,6 +46,13 @@ export class Drive {
     this.navigator.advance(ds*Math.cos(e.psi))
     driver.flow.advance(driver.plan,k,driver.life)
     this.k++
+    // Evaluation only. Never pass these truth-derived measurements to control.
+    const i=Math.floor(front/BLOCK),bar=center(i)-STOP
+    if(front<bar&&e.x+e.hl>=bar){
+      const main=lights(i,this.k*DT).main
+      if(main==='red')this.redEntries++
+      this.entries.push({i,t:this.k*DT,main})
+    }
     const actors=this.traffic.at(e.x,this.k*DT)
     for(const [i,actor] of actors.entries()){
       for(let j=0;j<i;j++){
