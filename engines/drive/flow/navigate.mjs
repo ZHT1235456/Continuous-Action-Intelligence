@@ -14,6 +14,7 @@ export class Navigator {
     this.laneBusy=0
     this.truck=0
     this.recheck=null
+    this.nearSeen=false
     this.yielding=false
     this.passes=0
     this.yields=0
@@ -38,6 +39,8 @@ export class Navigator {
     else this.laneBusy=Math.max(0,this.laneBusy-1)
     if(this.mode==='keep'&&this.truck>=3&&this.range<49&&!this.laneBusy&&lang==='pass'){
       this.mode='pass'
+      this.nearSeen=false
+      this.recheck=null
       this.passes++
     }
     if(this.mode==='pass'){
@@ -47,13 +50,16 @@ export class Navigator {
       const d=truck.d-latency
       const ahead=obstacle&&y>2.5&&d>0&&d<40&&Math.abs(truck.lateral+y)<1.75
       if(ahead&&this.recheck!==null&&Math.abs(d-this.recheck)<5){
+        // A negative extrapolated range alone cannot certify clearance.
+        // Anchor the blind interval to a confirmed close pass first.
+        if(d<24)this.nearSeen=true
         this.range=Math.max(this.range,(d+this.recheck)/2)
       }
       this.recheck=ahead?d:null
       if(obstacle&&this.range>4&&Math.abs(d-this.range)<11){
         this.range+=.35*(d-this.range)
       }
-      if(!ahead&&this.range < -15&&y>2.9){
+      if(this.nearSeen&&!ahead&&this.range < -15&&y>2.9){
         this.mode='return'
         this.returned++
       }

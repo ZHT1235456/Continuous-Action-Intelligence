@@ -15,12 +15,12 @@ try{
  await page.evaluate(async()=>window.testDrive=await (await import('/scripts/stream-trial.mjs')).camera())
  const verify=process.argv.includes('--suite')
  const trials=verify?suite:JSON.parse(process.env.TRIALS||'[{"duration":100}]')
+ const tidy=v=>JSON.stringify(v,(_,v)=>typeof v==='number'?+v.toFixed(3):v)
  const results={}
  for(const config of trials){
   assert.match(config.file||'route',/^[a-z0-9_-]+$/i)
   const result=await page.evaluate(options=>window.testDrive(options),config)
   const {series,...summary}=result
-  const tidy=v=>JSON.stringify(v,(_,v)=>typeof v==='number'?+v.toFixed(3):v)
   console.log(tidy(summary))
   fs.writeFileSync('.cache/'+(config.file||'route')+'.json',tidy(result))
   results[config.file||'route']=summary

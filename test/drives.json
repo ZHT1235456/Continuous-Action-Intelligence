@@ -1,4 +1,5 @@
 [
+  {"duration":95,"caseName":"no-cross","file":"empty-junctions"},
   {"duration":240,"file":"cruise"},
   {"duration":42,"file":"baseline"},
   {"duration":42,"caseName":"no-cross","file":"no-cross"},
@@ -6,6 +7,5 @@
   {"duration":55,"gap":2.4,"pace":11,"file":"dropout"},
   {"duration":55,"delay":7,"seed":1,"pace":14.8,"file":"fast"},
   {"duration":8,"caseName":"blind","file":"blackout"},
-  {"duration":165,"delay":5,"seed":2,"pace":14.8,"file":"alternate"},
-  {"duration":95,"caseName":"no-cross","file":"empty-junctions"}
+  {"duration":165,"delay":5,"seed":2,"pace":14.8,"file":"alternate"}
 ]

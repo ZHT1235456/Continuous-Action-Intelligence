@@ -56,6 +56,12 @@ test('new video evidence can veto an early merge after a bad far-range estimate'
   for(let i=0;i<3;i++)observe(nav,truck)
   assert.equal(nav.mode,'pass')
   nav.advance(57)
+  // The far detector drops out before the truck reappears in close view.
+  for(let i=0;i<6;i++){
+    observe(nav,{0:{p:.46,d:35-i,lateral:-3.5}},{},3.6)
+    nav.advance(1)
+    assert.equal(nav.mode,'pass')
+  }
   const near=d=>observe(nav,{0:{p:.98,d,lateral:-3.5}},{},3.6)
   near(20)
   nav.advance(1)
