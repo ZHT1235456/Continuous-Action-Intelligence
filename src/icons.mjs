@@ -1,0 +1,25 @@
+const paths={
+ arrow:'M4 12h16m-7-7 7 7-7 7',
+ back:'M20 12H4m7-7-7 7 7 7',
+ expand:'M8 4H4v4m12-4h4v4M8 20H4v-4m12 4h4v-4',
+ shrink:'M4 8h4V4m12 4h-4V4M4 16h4v4m12-4h-4v4',
+ pause:'M8 5v14M16 5v14',
+ play:'M7 4.5 19 12 7 19.5Z',
+ retry:'M4 10a8.25 8.25 0 1 1 .7 6M4 4.5v5.8h5.8',
+ eye:'M4 6.5h9.5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2ZM15.5 10l6-3.5v11l-6-3.5',
+ down:'m6 9 6 6 6-6',
+ check:'m4 12 5 5 11-11',
+ road:'M5 21 8 3M19 21 16 3M12 20v-4m0-4V9m0-4V3',
+ turn:'M6 21v-6c0-5 12-2.5 12-8V3m-4 4 4-4 4 4M6 7V3',
+ brake:'M6.5 3.5a10.5 10.5 0 0 0 0 17m11-17a10.5 10.5 0 0 1 0 17M5 12a7 7 0 1 1 14 0 7 7 0 0 1-14 0Zm7-3v3.5m0 2v.3',
+ leaf:'M3 21 16 8M8 16C-1 6 14 3 21 3c0 7-2 22-13 13Zm3-3v-3m-1 4h5',
+ up:'M3 20h18M5 11l7-7 7 7M12 4v13',
+ under:'M3 4h18M5 13l7 7 7-7M12 20V7',
+ weave:'M3 20c14 0 10-7 8-9-5-6 4-7 10-7m-4-3 4 3-4 3M2 9a2 2 0 1 0 4 0 2 2 0 1 0-4 0M16 16a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0',
+ altitude:'M12 2v15m-5-10 5-5 5 5M7 12l5 5 5-5M3 21h18',
+ distance:'M6 6h10a4 4 0 0 1 0 8H8a3 3 0 0 0 0 6h8M2 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0M16 20a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+ speed:'M3.2 18a10 10 0 1 1 17.6 0M12 3v2M3 13h2m14 0h2M5 6l1.6 1.6M19 6l-1.6 1.6',
+ car:'M3 11l2.2-5a2 2 0 0 1 1.9-1.2h9.8A2 2 0 0 1 18.8 6l2.2 5m-18 0c6 .6 12 .6 18 0l1 2v5H2v-5Zm1 7v2m16-2v2M5 14.5h2m10 0h2M1 9h2M21 9h2',
+ drone:'M8 4.5H2m14 0h6M5 5v3m14-3v3M8 19.5H2m14 0h6M5 16v3m14-3v3M5 8l4.5 2.5M19 8l-4.5 2.5M5 16l4.5-2.5M19 16l-4.5-2.5M9.5 10q2.5-3 5 0v4q-2.5 3-5 0Z'
+}
+export const icon=name=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="'+paths[name]+'"/></svg>'

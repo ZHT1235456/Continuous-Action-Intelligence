@@ -1,0 +1,52 @@
+import {car,integrate,separation,outside,DT} from './physics.mjs'
+import {AvenueTraffic} from './avenue.mjs'
+import {Receiver} from '../flow/control.mjs'
+import {Navigator} from '../flow/navigate.mjs'
+import {instruments} from '../vla/control.mjs'
+import {commandFor} from '../vla/action.mjs'
+
+export class Drive {
+  constructor(cruise=13.4,seed=0){
+    this.command=commandFor('pass')
+    this.traffic=new AvenueTraffic(seed)
+    this.driver=new Receiver(64,false,false,'joint')
+    this.navigator=new Navigator()
+    this.cruise=cruise
+    this.e=car(cruise)
+    this.path=this.k=this.lateral=0
+    this.minGap=Infinity
+    this.hit=this.road=false
+  }
+  instruments(){return instruments(this.e,this.cruise,this.lateral)}
+  accept(packet){
+    const feedback=this.instruments()
+    this.driver.feedback=feedback
+    return this.driver.accept(packet,this.k,plan=>{
+      this.navigator.update(plan,feedback,DT*(this.k-plan.stamp))
+    })
+  }
+  capture(){
+    const {e,k,driver,hit}=this
+    const actors=this.traffic.at(e.x,k*DT)
+    return {e:{...e},k,actors,hit,tracks:[],action:driver.sample(e,k),plan:driver.plan,
+      visual:driver.plan?.visual,vision:true,signal:Math.abs(e.vy)>.18}
+  }
+  step(){
+    const {driver,e,k}=this
+    if(this.hit||this.road)return
+    const v=e.v
+    integrate(e,driver.sample(e,k))
+    this.lateral+=e.vy*DT
+    const ds=(v+e.v)*.5*DT
+    this.path+=ds
+    this.navigator.advance(ds*Math.cos(e.psi))
+    driver.flow.advance(driver.plan,k,driver.life)
+    this.k++
+    for(const actor of this.traffic.at(e.x,this.k*DT)){
+      const gap=separation(e,actor)
+      this.minGap=Math.min(gap,this.minGap)
+      if(gap<=0)this.hit=true
+    }
+    this.road=outside(e)
+  }
+}

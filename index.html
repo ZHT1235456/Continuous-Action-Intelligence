@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101715">
+  <link rel="icon" href="./assets/mark.svg">
+  <title>连续动作智能 · CAI</title>
+  <style>body{margin:0;background:#0c1214;color:#fff}</style>
+</head>
+<body>
+  <main id="menu" aria-label="选择仿真场景">
+    <a id="drive" href="#drive" aria-label="无人车自动驾驶">
+      <img src="./assets/drive.webp" alt="" fetchpriority="high" draggable="false">
+      <div class="caption">
+        <div class="kind"><i data-icon="car"></i>无人车</div>
+        <h2>自动驾驶</h2>
+        <span class="enter" data-icon="arrow"></span>
+      </div>
+    </a>
+    <a id="flight" href="#flight" aria-label="无人机穿越丛林">
+      <img src="./assets/flight.webp" alt="" fetchpriority="high" draggable="false">
+      <div class="caption">
+        <div class="kind"><i data-icon="drone"></i>无人机</div>
+        <h2>丛林穿越</h2>
+        <span class="enter" data-icon="arrow"></span>
+      </div>
+    </a>
+    <header>
+      <h1><img src="./assets/mark.svg" alt="">连续动作智能 <span>CAI</span></h1>
+      <button id="expand" title="全屏 · F" aria-label="全屏" data-icon="expand"></button>
+    </header>
+  </main>
+  <div id="launch" hidden>
+    <button id="cancel" title="返回首页 · Esc" aria-label="返回首页" data-icon="back"></button>
+    <div role="status"><span></span><i></i></div>
+  </div>
+  <script type="module" src="./src/home.mjs"></script>
+</body>
+</html>

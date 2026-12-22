@@ -1,0 +1,20 @@
+{
+  "name":"continuous-action-intelligence",
+  "private":true,
+  "version":"2.0.0",
+  "type":"module",
+  "scripts":{
+    "dev":"vite --host 127.0.0.1 --port 5194 --strictPort",
+    "preview":"vite preview --host 127.0.0.1 --port 5194 --strictPort",
+    "build":"node scripts/build.mjs",
+    "desktop":"tauri build",
+    "portable":"tauri build --no-bundle",
+    "test":"node --test test/*.test.mjs",
+    "smoke":"node scripts/test.mjs",
+    "drive":"node scripts/routes.mjs",
+    "verify":"node scripts/routes.mjs --suite",
+    "live":"node scripts/live.mjs"
+  },
+  "dependencies":{"three":"0.187.0"},
+  "devDependencies":{"@tauri-apps/cli":"2.13.1","playwright-core":"1.55.1","vite":"8.4.4","vite-plugin-singlefile":"2.3.4"}
+}
