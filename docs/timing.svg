@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="414" viewBox="0 0 1120 414" role="img" aria-labelledby="title description">
+  <title id="title">前视采样、异步推理与两种物理步长的时间关系</title>
+  <desc id="description">稳态示意。相机每一百毫秒采样一次，假设每次推理耗时四十毫秒。等待期间控制器沿用当前有效预测并推进动作。无人车每十毫秒执行一次，无人机每四毫秒执行一次。</desc>
+  <defs>
+    <pattern id="car" width="40" height="30" x="240" y="0" patternUnits="userSpaceOnUse">
+      <path d="M 0 0 V 30" stroke="#ffc57e" stroke-width="7"/>
+    </pattern>
+    <pattern id="quad" width="16" height="30" x="240" y="0" patternUnits="userSpaceOnUse">
+      <path d="M 0 0 V 30" stroke="#76d7c2" stroke-width="5"/>
+    </pattern>
+  </defs>
+  <rect width="1120" height="414" rx="18" fill="#11232b"/>
+  <g font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+    <g fill="#f5f8f9" font-size="24" font-weight="600">
+      <text x="34" y="45">异步推理与动作执行</text>
+      <text x="1070" y="44" text-anchor="end" font-size="17" font-weight="400" fill="#b7c9d0">稳态时序示例　·　假设推理延迟为 40 ms</text>
+    </g>
+    <path d="M34 67 H1086" stroke="#334a53"/>
+    <g fill="#e6edef" font-size="20">
+      <text x="35" y="129">视觉推理</text>
+      <text x="35" y="197">当前有效预测</text>
+      <text x="35" y="258" fill="#ffc57e">无人车控制</text>
+      <text x="35" y="319" fill="#76d7c2">四旋翼控制</text>
+    </g>
+    <g fill="#b7c9d0" text-anchor="end" font-size="17">
+      <text x="209" y="128">10 Hz</text>
+      <text x="209" y="257">100 Hz</text>
+      <text x="209" y="318">250 Hz</text>
+    </g>
+    <path d="M240 90 V350 M640 90 V350 M1040 90 V350" fill="none" stroke="#56727f" stroke-dasharray="4 5"/>
+    <path d="M400 102 V350 M800 102 V350" fill="none" stroke="#b4dcf5" stroke-width="1.6" stroke-dasharray="4 5"/>
+    <path d="M240 122 H1040" stroke="#3d5760" stroke-width="2"/>
+    <g fill="#a8d6f1">
+      <rect x="240" y="101" width="160" height="42" rx="7"/>
+      <rect x="640" y="101" width="160" height="42" rx="7"/>
+      <circle cx="1040" cy="122" r="5"/>
+    </g>
+    <g fill="#11232b" text-anchor="middle" font-weight="600" font-size="18">
+      <text x="320" y="128">处理 A 帧</text>
+      <text x="720" y="128">处理 B 帧</text>
+    </g>
+    <path d="M240 171 H400 V210 H240Z" fill="#293e47"/>
+    <path d="M400 171 H800 V210 H400Z" fill="#33566a"/>
+    <path d="M800 171 H1040 V210 H800Z" fill="#416781"/>
+    <g fill="#eef6fc" font-size="18" text-anchor="middle">
+      <text x="320" y="197">上一帧</text>
+      <text x="600" y="197">A 帧预测</text>
+      <text x="920" y="197">B 帧预测</text>
+    </g>
+    <path d="M240 251 H1040 M240 312 H1040" stroke="#4c6066"/>
+    <rect x="240" y="237" width="800" height="28" fill="url(#car)"/>
+    <rect x="240" y="298" width="800" height="28" fill="url(#quad)"/>
+    <path d="M1040 237 V265" stroke="#ffc57e" stroke-width="3.5"/>
+    <path d="M1040 298 V326" stroke="#76d7c2" stroke-width="2.5"/>
+    <path d="M240 350 H1055 l-8 -5 M1055 350 l-8 5" stroke="#8298a3" fill="none" stroke-width="1.6"/>
+    <g font-size="18" fill="#cedbe0" text-anchor="middle">
+      <text x="240" y="381">0</text>
+      <text x="400" y="381" fill="#a8d6f1">40</text>
+      <text x="640" y="381">100</text>
+      <text x="800" y="381" fill="#a8d6f1">140</text>
+      <text x="1040" y="381">200</text>
+      <text x="35" y="381" text-anchor="start">仿真时间（ms）</text>
+    </g>
+  </g>
+</svg>
