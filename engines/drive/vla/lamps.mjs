@@ -24,7 +24,7 @@ export function serviceBoard(rgba){
   return lit>=10&&columns>=6&&dark>=55
 }
 
-export function signalFromPixels(rgba){
+export function signalFromPixels(rgba,urban=false){
   if(!rgba)return null
   const {w,h}=ROI
   const mask=new Uint8Array(w*h)
@@ -77,8 +77,8 @@ export function signalFromPixels(rgba){
       return x>=0&&x<w&&rgba[j]+rgba[j+1]+rgba[j+2]<545
     }
     if(!backplate(a)||!backplate(b))continue
-    const d=depth-setback
-    if(!best||d<best.d)best={color:a.color,d}
+    const d=depth-setback-(urban?17.38:0)
+    if(!best||d<best.d)best={color:a.color,d,...(urban?{x:(a.x+b.x)/2,y:(a.y+b.y)/2,span:b.x-a.x}:{})}
   }
   return best
 }

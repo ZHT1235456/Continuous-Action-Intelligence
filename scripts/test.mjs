@@ -51,7 +51,7 @@ async function interaction(f,name){
  await wait(280)
  assert.equal((await info()).t,a.t)
  assert.ok(a.distance>2)
- if(name==='drive')assert.ok(a.learned)
+ if(name==='drive')assert.ok(a.learned&&!a.offroad&&!a.contact)
  console.log(name,a.t,a.used,a.distance,a.phase)
  await f.locator('#monitor').click()
  await check(f,()=>window.telemetry().fpv)
@@ -82,7 +82,7 @@ async function interaction(f,name){
    assert.equal(after.order,'林下慢行')
    await page.keyboard.press('Shift+r')
    await check(f,()=>window.telemetry().t<2&&window.telemetry().used>=3)
- }else {assert.equal(after.scene,'avenue');assert.equal(after.cruise,11);assert.equal(a.session,after.session);assert.ok(after.t>a.t)}
+ }else {assert.ok(!after.offroad&&!after.contact);assert.equal(after.scene,'network');assert.equal(after.cruise,11);assert.equal(a.session,after.session);assert.ok(after.t>a.t)}
 }
 fs.mkdirSync('.cache',{recursive:true})
 try{

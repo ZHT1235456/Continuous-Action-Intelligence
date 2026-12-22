@@ -106,7 +106,7 @@ function curtain(){
   }
   return mat
 }
-function batches(group,b){
+export function batches(group,b){
   const {walls}=group.userData
   const plane=new T.PlaneGeometry(),box=new T.BoxGeometry()
   const wall=curtain();walls.push(wall)
@@ -187,7 +187,7 @@ function shop(b,x,z,side,w,k,support,accent){
   }
 }
 
-function building(b,x,s,side,kind,fl,w,d,index,r){
+export function building(b,x,s,side,kind,fl,w,d,index,r){
   const accent=accents[kind],finish=stone[kind],glazing=glass[kind]
   const X=x+side*d*.5,z=-s,base=4.41,level=3.46,h=base+level*fl,H=base+level*fl*.5
   const brick=kind===0||kind===3,terraces=kind===4||kind===0
@@ -337,7 +337,7 @@ export function boulevard(group,b,plants,open,c,walk=null,variant=0,profile=null
   }
 }
 
-function tower(b,x,z,h,w,d,index){
+export function tower(b,x,z,h,w,d,index){
   const c=glass[index%6],rim=stone[index%6]
   b.box(c,x,h*.5,z,w,h,d)
   for(const dir of [-1,1]){

@@ -1,0 +1,12 @@
+[
+  {"file":"delayed","duration":70,"period":16,"delay":13},
+  {"file":"fast","duration":65,"delay":7,"pace":14.8},
+  {"file":"slow","duration":70,"pace":11},
+  {"file":"bend-gap","duration":65,"gap":3.1},
+  {"file":"turn-gap","duration":65,"gap":30},
+  {"file":"mirror","duration":67,"mirror":-1},
+  {"file":"empty","duration":38,"truck":false,"ped":false,"cross":false},
+  {"file":"no-ped","duration":38,"ped":false},
+  {"file":"blocked","duration":38,"ped":false,"queue":true},
+  {"file":"cruise","duration":260}
+]

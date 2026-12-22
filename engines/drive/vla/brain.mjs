@@ -1,3 +1,4 @@
+import {streetFeatures,ROWS} from './street-eye.mjs'
 import {ROI,serviceBoard,signalFromPixels} from './lamps.mjs'
 import {roadFrames} from './road-image.mjs'
 import {eyeNet} from './eye.mjs'
@@ -36,8 +37,10 @@ function cameraHealth(rgb){
 export const sensorKeys=['command','ego','rgb','stamp']
 export const instrumentKeys=['a','cruise','lateral','v','vy']
 export function checkPacket(packet){
-  const keys=packet?.sky===undefined?sensorKeys:['command','ego','rgb','sky','stamp']
+  const keys=packet?.lower!==undefined?['command','ego','lower','rgb','sky','stamp']:packet?.sky===undefined?sensorKeys:['command','ego','rgb','sky','stamp']
   if(!packet||Object.keys(packet).sort().join()!==keys.join())throw Error('Invalid camera interface')
+  if(packet.lower!==undefined&&(!(packet.lower instanceof Uint8ClampedArray)||packet.lower.length!==512*ROWS*4||!packet.sky))
+    throw Error('Invalid road camera crop')
   if(packet.sky!==undefined&&(!(packet.sky instanceof Uint8ClampedArray)||packet.sky.length!==ROI.w*ROI.h*4))
     throw Error('Invalid upper camera crop')
   const {ego,rgb,command,stamp}=packet
@@ -52,7 +55,7 @@ export function createBrain(engines=makeEngines(),{repeatFrame=false,motion=true
   const memory=windowed(temporal,repeatFrame)
   const filter=motionFilter()
   const curb=crossingEvidence(engines.walk)
-  let lang,prev=-1,lastTag='',sameSince=0,locked=false,count=0,votes=0
+  let previousLower,lang,prev=-1,lastTag='',sameSince=0,locked=false,count=0,votes=0
   return {
     process(packet){
       checkPacket(packet)
@@ -98,7 +101,10 @@ export function createBrain(engines=makeEngines(),{repeatFrame=false,motion=true
         if(!locked||Math.abs(z[i+1])<.035)z[i+1]=0
       }
       const id=lang.index
-      const visual={light:signalFromPixels(packet.sky),board:serviceBoard(packet.sky),road:road(rgb,stamp,ego,objects),stamp,tag,frames:clip.count,objects,crossing,velocity,speed:clip.speed,brake:image.brake,
+      const light=signalFromPixels(packet.sky,!!packet.lower)
+      const street=packet.lower?streetFeatures(packet.lower,packet.sky,light,previousLower):null
+      previousLower=packet.lower
+      const visual={light,street,board:serviceBoard(packet.sky),road:road(rgb,stamp,ego,objects),stamp,tag,frames:clip.count,objects,crossing,velocity,speed:clip.speed,brake:image.brake,
         lang:COMMANDS[id].id,confidence:lang.p[id],commit,locked,command,call:++count,
         rawA:rawZ[0]*7,rawVy:rawZ[1]*2,first}
       prev=stamp

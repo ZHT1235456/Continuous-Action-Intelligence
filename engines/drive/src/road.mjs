@@ -3,7 +3,7 @@ import {maps,repeat} from './maps.mjs'
 import {flat,lam,sticker,texture} from './art.mjs'
 import {rng} from '../sim/math.mjs'
 
-const blockNoise=(()=>{
+export const blockNoise=(()=>{
   const pixels=new Uint8Array(256*256),r=rng(7813)
   for(let i=0;i<pixels.length;i++)pixels[i]=Math.floor(255*r())
   const t=new T.DataTexture(pixels,256,256,T.RedFormat)
@@ -13,7 +13,7 @@ const blockNoise=(()=>{
   return t
 })()
 
-function roadShader(material,surface){
+export function roadShader(material,surface){
   material.onBeforeCompile=shader=>{
     Object.assign(shader.uniforms,surface)
     shader.vertexShader='varying vec3 vRoad;\n'+shader.vertexShader.replace('#include <worldpos_vertex>',`

@@ -5,7 +5,7 @@ import {hash} from '../sim/math.mjs'
 
 // Keep three cells around the camera. Reclaim GPU instance buffers as
 // well as cell-local geometry and materials. Texture atlases are shared.
-function retire({tile,road}){
+export function retire({tile,road}){
   const geometry=new Set(),materials=new Set()
   for(const group of [tile,road]){
     group.removeFromParent()

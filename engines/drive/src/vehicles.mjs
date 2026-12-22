@@ -205,7 +205,7 @@ export function pose(car,a) {
   if(wheels) {
     for(const wheel of wheels) {
       wheel.rotation.order='YXZ'
-      wheel.rotation.x=-(Math.abs(a.psi)>1?a.y*Math.sign(a.psi):a.x)/wheel.position.y
+      wheel.rotation.x=-(a.travel??(Math.abs(a.psi)>1?a.y*Math.sign(a.psi):a.x))/wheel.position.y
       wheel.rotation.y=wheel.position.z<0?(a.delta||0):0
       if(wheel.userData.knuckle)wheel.userData.knuckle.rotation.y=wheel.rotation.y
     }

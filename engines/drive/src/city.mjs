@@ -51,7 +51,7 @@ function gantry(group,s,name){
   group.add(gate);group.userData.gantries.push(gate)
 }
 
-function lamp(group,b,edge,s,side){
+export function lamp(group,b,edge,s,side){
   const x=edge+side*.69,dark=0x343b40
   b.add('pole',dark,x,3.54,-s,.145,6.82,.145)
   b.add('pole',0x2b3135,x,.74,-s,.249,1.2,.249)
@@ -64,7 +64,7 @@ function lamp(group,b,edge,s,side){
   group.userData.lamps.push([x-side*1.94,s])
 }
 
-function furniture(b,x,s,side){
+export function furniture(b,x,s,side){
   const iron=0x353b39
   for(let i=0;i<5;i++){
     b.trim(0x8d5b37,x+side*(i-2)*.114,.61,-s,.104,.065,1.93)
@@ -131,7 +131,7 @@ function curbCut(group,b,edge,side,c){
     b.add('walk',0xffffff,edge-.49,3.152,-c-2.739,.82,.82,1,Math.PI,0,0,false)
   }
 }
-function flowerbed(b,plants,x,s,r,i){
+export function flowerbed(b,plants,x,s,r,i){
   b.add('stone',0xffffff,x,.236,-s,1.37,.211,4.77)
   b.box(0x423728,x,.35,-s,1.20,.041,4.605)
   for(const d of [-1,1])b.trim(0x9b9891,x+d*.62,.373,-s,.142,.087,4.812)
@@ -256,6 +256,7 @@ export function city(config){
 }
 
 export function streetDetail(street,position){
+  if(street.userData.detail)return street.userData.detail(position)
   if(street.userData.tiles){
     for(const {tile,road} of street.userData.tiles){
       const offset=-tile.position.z

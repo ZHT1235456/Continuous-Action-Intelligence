@@ -49,10 +49,10 @@ export function lighting(scene,ego,van,cars,opposing) {
   }
   const signal=new T.Group()
   ego.add(signal)
-  block(signal,flat(0xffad1c),-.707,.878,2.247,.217,.039,.019,.008,false)
-  halo(signal,0xffb52b,-.704,.899,2.291,1.31,1)
+  block(signal,flat(0xffad1c),-.638,.865,2.231,.197,.024,.019,.008,false)
+  halo(signal,0xffb52b,-.636,.864,2.274,.98,.74)
   return {
-    update(f){signal.visible=!!f.signal&&f.k%76<38},
+    update(f){signal.visible=!!f.signal&&f.k%76<38;signal.scale.x=f.signal<0?-1:1},
     adjust(street,dusk) {
       lights.visible=dusk
       for(const m of mobile)m.visible=dusk

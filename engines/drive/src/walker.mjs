@@ -137,10 +137,10 @@ export function character(){
   const legs=[leg(pelvis,-1),leg(pelvis,1)],arms=[arm(body,-1),arm(body,1)]
   const shadows=[-1,1].map(s=>contact(root,s*.093,0,.36,.553,.72))
   root.userData.animate=a=>{
-    const {legs:ik,height,swing,sway}=gait(a.y,a.vy)
+    const {legs:ik,height,swing,sway}=gait(a.stride??a.y,a.walkSpeed??a.vy)
     pelvis.position.y=height
     pelvis.position.x=sway*.022
-    body.rotation.set(-.035-.027*Math.abs(a.vy),-.122*swing,.035*sway)
+    body.rotation.set(-.035-.027*Math.abs(a.walkSpeed??a.vy),-.122*swing,.035*sway)
     face.rotation.y=-.219+.123*swing
     face.rotation.x=.046+.016*sway
     for(let j=0;j<2;j++){

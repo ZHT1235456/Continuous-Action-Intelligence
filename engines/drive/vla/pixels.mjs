@@ -1,5 +1,6 @@
 // The only visual measurement used by the driving policy is RGB read back
 // from the forward optical canvas, after lens processing and before any HUD.
+import {BELOW,ROWS} from './street-eye.mjs'
 import {ROI} from './lamps.mjs'
 export const W=224,H=72,TOP=32,HEIGHT=126,RGB=W*H*3
 export function pixelReader(){
@@ -8,7 +9,9 @@ export function pixelReader(){
   const g=c.getContext('2d',{willReadFrequently:true,alpha:false})
   g.imageSmoothingEnabled=true
   g.imageSmoothingQuality='high'
-  return {canvas:c,sky(source){
+  return {canvas:c,lower(source){
+    return source.getContext('2d').getImageData(0,BELOW,512,ROWS).data
+  },sky(source){
     const {x,y,w,h}=ROI
     return source.getContext('2d').getImageData(x,y,w,h).data
   },read(source){

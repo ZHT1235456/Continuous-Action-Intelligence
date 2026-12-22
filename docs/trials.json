@@ -1,565 +1,767 @@
 {
-  "empty-junctions": {
-    "caseName": "no-cross",
-    "duration": 95,
-    "delay": 4,
+  "delayed": {
+    "duration": 70,
     "pace": 13.4,
-    "seed": 0,
+    "delay": 13,
+    "period": 16,
+    "mirror": 1,
+    "truck": true,
+    "ped": true,
+    "cross": true,
     "gap": -1,
-    "t": 95,
-    "distance": 968.967,
+    "t": 70,
+    "distance": 556.525,
     "contact": false,
     "offroad": false,
-    "minGap": 1.536,
-    "trafficGap": 1.36,
-    "nearest": [
-      4.98,
-      54.486,
-      3.597,
-      "truck",
-      0
-    ],
-    "minY": 0,
-    "maxY": 3.6,
-    "stopped": 5,
-    "depotSites": 2,
-    "intersections": 4,
-    "holds": [
-      {
-        "i": 0,
-        "t": 17.98,
-        "clearance": 2.402
-      }
-    ],
+    "minGap": 1.506,
+    "trafficGap": 1.4,
+    "pedGap": 6.461,
     "stops": 1,
     "releases": 1,
     "redEntries": 0,
+    "stopped": 5.59,
+    "people": 1,
+    "cars": 1,
+    "greenPedWait": 4.16,
+    "greenCarWait": 0,
+    "queue": false,
+    "paintUpdates": 55,
+    "passes": 2,
+    "returns": 1,
+    "bend": 0.526,
+    "offset": 0.178,
     "entries": [
       {
         "i": 0,
-        "t": 24.45,
+        "t": 28.74,
         "main": "green"
       },
       {
         "i": 1,
-        "t": 44.73,
-        "main": "green"
-      },
-      {
-        "i": 2,
-        "t": 69.63,
-        "main": "green"
-      },
-      {
-        "i": 3,
-        "t": 90.32,
+        "t": 53.17,
         "main": "green"
       }
     ],
-    "passes": 2,
-    "returns": 2,
-    "yields": 0,
-    "used": 950
+    "turns": [
+      {
+        "dir": 1,
+        "angle": 1.498,
+        "at": 197.474
+      },
+      {
+        "dir": -1,
+        "angle": -1.398,
+        "at": 423.821
+      }
+    ],
+    "completed": [
+      {
+        "index": 0,
+        "dir": 1,
+        "t": 34.46
+      },
+      {
+        "index": 1,
+        "dir": -1,
+        "t": 57.2
+      }
+    ],
+    "used": 437
   },
-  "cruise": {
-    "caseName": "normal",
-    "duration": 240,
-    "delay": 4,
-    "pace": 13.4,
-    "seed": 0,
+  "fast": {
+    "duration": 65,
+    "pace": 14.8,
+    "delay": 7,
+    "period": 10,
+    "mirror": 1,
+    "truck": true,
+    "ped": true,
+    "cross": true,
     "gap": -1,
-    "t": 240,
-    "distance": 2385.478,
+    "t": 65,
+    "distance": 530.368,
     "contact": false,
     "offroad": false,
-    "minGap": 1.418,
-    "trafficGap": 1.36,
-    "nearest": [
-      179.35,
-      1840.414,
-      3.509,
-      "truck",
-      0
-    ],
-    "minY": 0,
-    "maxY": 3.6,
-    "stopped": 20.57,
-    "depotSites": 4,
-    "intersections": 9,
-    "holds": [
+    "minGap": 1.514,
+    "trafficGap": 1.4,
+    "pedGap": 5.908,
+    "stops": 1,
+    "releases": 1,
+    "redEntries": 0,
+    "stopped": 7.6,
+    "people": 1,
+    "cars": 2,
+    "greenPedWait": 4,
+    "greenCarWait": 0,
+    "queue": false,
+    "paintUpdates": 89,
+    "passes": 2,
+    "returns": 1,
+    "bend": 0.526,
+    "offset": 0.187,
+    "entries": [
       {
         "i": 0,
-        "t": 18.28,
-        "clearance": 2.397
+        "t": 28.48,
+        "main": "green"
       },
       {
-        "i": 5,
-        "t": 133.06,
-        "clearance": 2.406
-      },
-      {
-        "i": 7,
-        "t": 191.48,
-        "clearance": 2.419
+        "i": 1,
+        "t": 51.45,
+        "main": "green"
       }
     ],
-    "stops": 3,
-    "releases": 3,
+    "turns": [
+      {
+        "dir": 1,
+        "angle": 1.485,
+        "at": 197.184
+      },
+      {
+        "dir": -1,
+        "angle": -1.378,
+        "at": 423.694
+      }
+    ],
+    "completed": [
+      {
+        "index": 0,
+        "dir": 1,
+        "t": 34.16
+      },
+      {
+        "index": 1,
+        "dir": -1,
+        "t": 55.47
+      }
+    ],
+    "used": 650
+  },
+  "slow": {
+    "duration": 70,
+    "pace": 11,
+    "delay": 4,
+    "period": 10,
+    "mirror": 1,
+    "truck": true,
+    "ped": true,
+    "cross": true,
+    "gap": -1,
+    "t": 70,
+    "distance": 533.79,
+    "contact": false,
+    "offroad": false,
+    "minGap": 1.528,
+    "trafficGap": 1.4,
+    "pedGap": 5.512,
+    "stops": 1,
+    "releases": 1,
     "redEntries": 0,
+    "stopped": 5.85,
+    "people": 1,
+    "cars": 2,
+    "greenPedWait": 3.9,
+    "greenCarWait": 0,
+    "queue": false,
+    "paintUpdates": 91,
+    "passes": 2,
+    "returns": 1,
+    "bend": 0.526,
+    "offset": 0.102,
+    "entries": [
+      {
+        "i": 0,
+        "t": 28.3,
+        "main": "green"
+      },
+      {
+        "i": 1,
+        "t": 54.68,
+        "main": "green"
+      }
+    ],
+    "turns": [
+      {
+        "dir": 1,
+        "angle": 1.474,
+        "at": 196.866
+      },
+      {
+        "dir": -1,
+        "angle": -1.394,
+        "at": 423.769
+      }
+    ],
+    "completed": [
+      {
+        "index": 0,
+        "dir": 1,
+        "t": 34.07
+      },
+      {
+        "index": 1,
+        "dir": -1,
+        "t": 58.71
+      }
+    ],
+    "used": 700
+  },
+  "bend-gap": {
+    "duration": 65,
+    "pace": 13.4,
+    "delay": 4,
+    "period": 10,
+    "mirror": 1,
+    "truck": true,
+    "ped": true,
+    "cross": true,
+    "gap": 3.1,
+    "t": 65,
+    "distance": 515.401,
+    "contact": false,
+    "offroad": false,
+    "minGap": 1.527,
+    "trafficGap": 1.4,
+    "pedGap": 5.729,
+    "stops": 1,
+    "releases": 1,
+    "redEntries": 0,
+    "stopped": 6.58,
+    "people": 1,
+    "cars": 1,
+    "greenPedWait": 4,
+    "greenCarWait": 0,
+    "queue": false,
+    "paintUpdates": 92,
+    "passes": 2,
+    "returns": 1,
+    "bend": 0.527,
+    "offset": 0.18,
+    "entries": [
+      {
+        "i": 0,
+        "t": 28.41,
+        "main": "green"
+      },
+      {
+        "i": 1,
+        "t": 52.2,
+        "main": "green"
+      }
+    ],
+    "turns": [
+      {
+        "dir": 1,
+        "angle": 1.494,
+        "at": 197.453
+      },
+      {
+        "dir": -1,
+        "angle": -1.393,
+        "at": 423.792
+      }
+    ],
+    "completed": [
+      {
+        "index": 0,
+        "dir": 1,
+        "t": 34.18
+      },
+      {
+        "index": 1,
+        "dir": -1,
+        "t": 56.2
+      }
+    ],
+    "used": 642
+  },
+  "turn-gap": {
+    "duration": 65,
+    "pace": 13.4,
+    "delay": 4,
+    "period": 10,
+    "mirror": 1,
+    "truck": true,
+    "ped": true,
+    "cross": true,
+    "gap": 30,
+    "t": 65,
+    "distance": 510.205,
+    "contact": false,
+    "offroad": false,
+    "minGap": 1.528,
+    "trafficGap": 1.4,
+    "pedGap": 5.814,
+    "stops": 1,
+    "releases": 1,
+    "redEntries": 0,
+    "stopped": 6.77,
+    "people": 1,
+    "cars": 2,
+    "greenPedWait": 4,
+    "greenCarWait": 0,
+    "queue": false,
+    "paintUpdates": 86,
+    "passes": 2,
+    "returns": 1,
+    "bend": 0.527,
+    "offset": 0.178,
+    "entries": [
+      {
+        "i": 0,
+        "t": 28.43,
+        "main": "green"
+      },
+      {
+        "i": 1,
+        "t": 52.61,
+        "main": "green"
+      }
+    ],
+    "turns": [
+      {
+        "dir": 1,
+        "angle": 1.489,
+        "at": 197.253
+      },
+      {
+        "dir": -1,
+        "angle": -1.389,
+        "at": 423.764
+      }
+    ],
+    "completed": [
+      {
+        "index": 0,
+        "dir": 1,
+        "t": 34.41
+      },
+      {
+        "index": 1,
+        "dir": -1,
+        "t": 56.61
+      }
+    ],
+    "used": 642
+  },
+  "mirror": {
+    "duration": 67,
+    "pace": 13.4,
+    "delay": 4,
+    "period": 10,
+    "mirror": -1,
+    "truck": true,
+    "ped": true,
+    "cross": true,
+    "gap": -1,
+    "t": 67,
+    "distance": 546.008,
+    "contact": false,
+    "offroad": false,
+    "minGap": 1.485,
+    "trafficGap": 1.4,
+    "pedGap": 5.822,
+    "stops": 1,
+    "releases": 1,
+    "redEntries": 0,
+    "stopped": 7.12,
+    "people": 1,
+    "cars": 2,
+    "greenPedWait": 4,
+    "greenCarWait": 0,
+    "queue": false,
+    "paintUpdates": 76,
+    "passes": 2,
+    "returns": 1,
+    "bend": 0.528,
+    "offset": 0.225,
+    "entries": [
+      {
+        "i": 0,
+        "t": 28.43,
+        "main": "green"
+      },
+      {
+        "i": 1,
+        "t": 50.7,
+        "main": "green"
+      }
+    ],
+    "turns": [
+      {
+        "dir": -1,
+        "angle": -1.369,
+        "at": 179.807
+      },
+      {
+        "dir": 1,
+        "angle": 1.476,
+        "at": 423.468
+      }
+    ],
+    "completed": [
+      {
+        "index": 0,
+        "dir": -1,
+        "t": 32.48
+      },
+      {
+        "index": 1,
+        "dir": 1,
+        "t": 55.97
+      }
+    ],
+    "used": 670
+  },
+  "empty": {
+    "duration": 38,
+    "pace": 13.4,
+    "delay": 4,
+    "period": 10,
+    "mirror": 1,
+    "truck": false,
+    "ped": false,
+    "cross": false,
+    "gap": -1,
+    "t": 38,
+    "distance": 286.896,
+    "contact": false,
+    "offroad": false,
+    "minGap": 5.074,
+    "trafficGap": 1.4,
+    "pedGap": null,
+    "stops": 1,
+    "releases": 1,
+    "redEntries": 0,
+    "stopped": 6.4,
+    "people": 0,
+    "cars": 0,
+    "greenPedWait": 0,
+    "greenCarWait": 0,
+    "queue": false,
+    "paintUpdates": 58,
+    "passes": 0,
+    "returns": 0,
+    "bend": 0.526,
+    "offset": 0.188,
     "entries": [
       {
         "i": 0,
         "t": 24.44,
         "main": "green"
+      }
+    ],
+    "turns": [
+      {
+        "dir": 1,
+        "angle": 1.49,
+        "at": 196.606
+      }
+    ],
+    "completed": [
+      {
+        "index": 0,
+        "dir": 1,
+        "t": 30.21
+      }
+    ],
+    "used": 380
+  },
+  "no-ped": {
+    "duration": 38,
+    "pace": 13.4,
+    "delay": 4,
+    "period": 10,
+    "mirror": 1,
+    "truck": true,
+    "ped": false,
+    "cross": true,
+    "gap": -1,
+    "t": 38,
+    "distance": 287.562,
+    "contact": false,
+    "offroad": false,
+    "minGap": 1.528,
+    "trafficGap": 1.4,
+    "pedGap": null,
+    "stops": 1,
+    "releases": 1,
+    "redEntries": 0,
+    "stopped": 2.76,
+    "people": 0,
+    "cars": 1,
+    "greenPedWait": 0,
+    "greenCarWait": 0,
+    "queue": false,
+    "paintUpdates": 63,
+    "passes": 1,
+    "returns": 1,
+    "bend": 0.526,
+    "offset": 0.181,
+    "entries": [
+      {
+        "i": 0,
+        "t": 24.41,
+        "main": "green"
+      }
+    ],
+    "turns": [
+      {
+        "dir": 1,
+        "angle": 1.49,
+        "at": 197.28
+      }
+    ],
+    "completed": [
+      {
+        "index": 0,
+        "dir": 1,
+        "t": 30.21
+      }
+    ],
+    "used": 380
+  },
+  "blocked": {
+    "duration": 38,
+    "pace": 13.4,
+    "delay": 4,
+    "period": 10,
+    "mirror": 1,
+    "truck": true,
+    "ped": false,
+    "cross": true,
+    "gap": -1,
+    "t": 38,
+    "distance": 241.904,
+    "contact": false,
+    "offroad": false,
+    "minGap": 1.528,
+    "trafficGap": 1.4,
+    "pedGap": null,
+    "stops": 1,
+    "releases": 1,
+    "redEntries": 0,
+    "stopped": 6.4,
+    "people": 0,
+    "cars": 1,
+    "greenPedWait": 0,
+    "greenCarWait": 3.6,
+    "queue": true,
+    "paintUpdates": 62,
+    "passes": 1,
+    "returns": 1,
+    "bend": 0.509,
+    "offset": 0.179,
+    "entries": [
+      {
+        "i": 0,
+        "t": 28,
+        "main": "green"
+      }
+    ],
+    "turns": [
+      {
+        "dir": 1,
+        "angle": 1.491,
+        "at": 197.321
+      }
+    ],
+    "completed": [
+      {
+        "index": 0,
+        "dir": 1,
+        "t": 33.7
+      }
+    ],
+    "used": 380
+  },
+  "cruise": {
+    "duration": 260,
+    "pace": 13.4,
+    "delay": 4,
+    "period": 10,
+    "mirror": 1,
+    "truck": true,
+    "ped": true,
+    "cross": true,
+    "gap": -1,
+    "t": 260,
+    "distance": 2358.152,
+    "contact": false,
+    "offroad": false,
+    "minGap": 1.526,
+    "trafficGap": 1.4,
+    "pedGap": 4.9,
+    "stops": 1,
+    "releases": 1,
+    "redEntries": 0,
+    "stopped": 9.47,
+    "people": 5,
+    "cars": 4,
+    "greenPedWait": 6.34,
+    "greenCarWait": 0,
+    "queue": false,
+    "paintUpdates": 408,
+    "passes": 6,
+    "returns": 6,
+    "bend": 0.564,
+    "offset": 0.206,
+    "entries": [
+      {
+        "i": 0,
+        "t": 28.43,
+        "main": "green"
       },
       {
         "i": 1,
-        "t": 44.7,
+        "t": 52.18,
         "main": "green"
       },
       {
         "i": 2,
-        "t": 69.82,
+        "t": 74.35,
         "main": "green"
       },
       {
         "i": 3,
-        "t": 90.35,
+        "t": 100.99,
         "main": "green"
       },
       {
         "i": 4,
-        "t": 112.4,
+        "t": 126.49,
         "main": "green"
       },
       {
         "i": 5,
-        "t": 141.85,
-        "main": "green"
+        "t": 148.66,
+        "main": "amber"
       },
       {
         "i": 6,
-        "t": 166.65,
+        "t": 171.03,
         "main": "green"
       },
       {
         "i": 7,
-        "t": 201.64,
+        "t": 193.39,
         "main": "green"
       },
       {
         "i": 8,
-        "t": 228.02,
-        "main": "green"
-      }
-    ],
-    "passes": 4,
-    "returns": 4,
-    "yields": 3,
-    "used": 2400
-  },
-  "baseline": {
-    "caseName": "normal",
-    "duration": 42,
-    "delay": 4,
-    "pace": 13.4,
-    "seed": 0,
-    "gap": -1,
-    "t": 42,
-    "distance": 355.721,
-    "contact": false,
-    "offroad": false,
-    "minGap": 1.536,
-    "trafficGap": 1.36,
-    "nearest": [
-      4.98,
-      54.486,
-      3.597,
-      "truck",
-      0
-    ],
-    "minY": 0,
-    "maxY": 3.6,
-    "stopped": 4.7,
-    "depotSites": 1,
-    "intersections": 1,
-    "holds": [
-      {
-        "i": 0,
-        "t": 18.28,
-        "clearance": 2.397
-      }
-    ],
-    "stops": 1,
-    "releases": 1,
-    "redEntries": 0,
-    "entries": [
-      {
-        "i": 0,
-        "t": 24.44,
-        "main": "green"
-      }
-    ],
-    "passes": 1,
-    "returns": 1,
-    "yields": 1,
-    "used": 420
-  },
-  "no-cross": {
-    "caseName": "no-cross",
-    "duration": 42,
-    "delay": 4,
-    "pace": 13.4,
-    "seed": 0,
-    "gap": -1,
-    "t": 42,
-    "distance": 355.739,
-    "contact": false,
-    "offroad": false,
-    "minGap": 1.536,
-    "trafficGap": 1.36,
-    "nearest": [
-      4.98,
-      54.486,
-      3.597,
-      "truck",
-      0
-    ],
-    "minY": 0,
-    "maxY": 3.6,
-    "stopped": 5.01,
-    "depotSites": 1,
-    "intersections": 1,
-    "holds": [
-      {
-        "i": 0,
-        "t": 17.97,
-        "clearance": 2.405
-      }
-    ],
-    "stops": 1,
-    "releases": 1,
-    "redEntries": 0,
-    "entries": [
-      {
-        "i": 0,
-        "t": 24.45,
-        "main": "green"
-      }
-    ],
-    "passes": 1,
-    "returns": 1,
-    "yields": 0,
-    "used": 420
-  },
-  "no-truck": {
-    "caseName": "no-truck",
-    "duration": 42,
-    "delay": 4,
-    "pace": 13.4,
-    "seed": 0,
-    "gap": -1,
-    "t": 42,
-    "distance": 354.938,
-    "contact": false,
-    "offroad": false,
-    "minGap": 6.79,
-    "trafficGap": 1.36,
-    "nearest": [
-      2.43,
-      32.489,
-      0,
-      "opposing",
-      8.84
-    ],
-    "minY": 0,
-    "maxY": 0,
-    "stopped": 9.13,
-    "depotSites": 0,
-    "intersections": 1,
-    "holds": [
-      {
-        "i": 0,
-        "t": 13.86,
-        "clearance": 2.423
-      }
-    ],
-    "stops": 1,
-    "releases": 1,
-    "redEntries": 0,
-    "entries": [
-      {
-        "i": 0,
-        "t": 24.45,
-        "main": "green"
-      }
-    ],
-    "passes": 0,
-    "returns": 0,
-    "yields": 1,
-    "used": 420
-  },
-  "dropout": {
-    "caseName": "normal",
-    "duration": 55,
-    "delay": 4,
-    "pace": 11,
-    "seed": 0,
-    "gap": 2.4,
-    "t": 55,
-    "distance": 462.015,
-    "contact": false,
-    "offroad": false,
-    "minGap": 1.539,
-    "trafficGap": 1.36,
-    "nearest": [
-      5.37,
-      54.45,
-      3.599,
-      "truck",
-      0
-    ],
-    "minY": 0,
-    "maxY": 3.6,
-    "stopped": 3.78,
-    "depotSites": 1,
-    "intersections": 2,
-    "holds": [
-      {
-        "i": 0,
-        "t": 19.2,
-        "clearance": 2.409
-      }
-    ],
-    "stops": 1,
-    "releases": 1,
-    "redEntries": 0,
-    "entries": [
-      {
-        "i": 0,
-        "t": 24.45,
+        "t": 216.71,
         "main": "green"
       },
       {
-        "i": 1,
-        "t": 48.05,
+        "i": 9,
+        "t": 240.05,
         "main": "green"
       }
     ],
-    "passes": 1,
-    "returns": 1,
-    "yields": 1,
-    "used": 542
-  },
-  "fast": {
-    "caseName": "normal",
-    "duration": 55,
-    "delay": 7,
-    "pace": 14.8,
-    "seed": 1,
-    "gap": -1,
-    "t": 55,
-    "distance": 539.015,
-    "contact": false,
-    "offroad": false,
-    "minGap": 1.534,
-    "trafficGap": 1.36,
-    "nearest": [
-      4.83,
-      54.509,
-      3.595,
-      "truck",
-      0
-    ],
-    "minY": 0,
-    "maxY": 3.6,
-    "stopped": 5.47,
-    "depotSites": 1,
-    "intersections": 2,
-    "holds": [
+    "turns": [
       {
-        "i": 0,
-        "t": 17.54,
-        "clearance": 2.415
+        "dir": 1,
+        "angle": 1.488,
+        "at": 197.207
+      },
+      {
+        "dir": -1,
+        "angle": -1.367,
+        "at": 423.413
+      },
+      {
+        "dir": 0,
+        "angle": 0.001,
+        "at": 645.849
+      },
+      {
+        "dir": -1,
+        "angle": -1.378,
+        "at": 846.997
+      },
+      {
+        "dir": 1,
+        "angle": 1.473,
+        "at": 1075.85
+      },
+      {
+        "dir": 0,
+        "angle": 0,
+        "at": 1312.898
+      },
+      {
+        "dir": 1,
+        "angle": 1.472,
+        "at": 1545.055
+      },
+      {
+        "dir": -1,
+        "angle": -1.362,
+        "at": 1759.362
+      },
+      {
+        "dir": -1,
+        "angle": -1.389,
+        "at": 1972.59
+      },
+      {
+        "dir": 1,
+        "angle": 1.486,
+        "at": 2202.951
       }
     ],
-    "stops": 1,
-    "releases": 1,
-    "redEntries": 0,
-    "entries": [
+    "completed": [
       {
-        "i": 0,
-        "t": 24.48,
-        "main": "green"
+        "index": 0,
+        "dir": 1,
+        "t": 34.22
       },
       {
-        "i": 1,
-        "t": 43.35,
-        "main": "green"
+        "index": 1,
+        "dir": -1,
+        "t": 56.18
+      },
+      {
+        "index": 2,
+        "dir": 0,
+        "t": 78.22
+      },
+      {
+        "index": 3,
+        "dir": -1,
+        "t": 105.05
+      },
+      {
+        "index": 4,
+        "dir": 1,
+        "t": 132.09
+      },
+      {
+        "index": 5,
+        "dir": 0,
+        "t": 152.51
+      },
+      {
+        "index": 6,
+        "dir": 1,
+        "t": 176.29
+      },
+      {
+        "index": 7,
+        "dir": -1,
+        "t": 197.39
+      },
+      {
+        "index": 8,
+        "dir": -1,
+        "t": 220.61
+      },
+      {
+        "index": 9,
+        "dir": 1,
+        "t": 245.72
       }
     ],
-    "passes": 2,
-    "returns": 1,
-    "yields": 1,
-    "used": 550
-  },
-  "signal-gap": {
-    "caseName": "normal",
-    "duration": 32,
-    "delay": 4,
-    "pace": 13.4,
-    "seed": 0,
-    "gap": 22.2,
-    "t": 32,
-    "distance": 215.146,
-    "contact": false,
-    "offroad": false,
-    "minGap": 1.536,
-    "trafficGap": 1.36,
-    "nearest": [
-      4.98,
-      54.486,
-      3.597,
-      "truck",
-      0
-    ],
-    "minY": 0,
-    "maxY": 3.6,
-    "stopped": 5.37,
-    "depotSites": 1,
-    "intersections": 1,
-    "holds": [
-      {
-        "i": 0,
-        "t": 18.2,
-        "clearance": 2.407
-      }
-    ],
-    "stops": 1,
-    "releases": 1,
-    "redEntries": 0,
-    "entries": [
-      {
-        "i": 0,
-        "t": 25.03,
-        "main": "green"
-      }
-    ],
-    "passes": 1,
-    "returns": 1,
-    "yields": 1,
-    "used": 312
-  },
-  "blackout": {
-    "caseName": "blind",
-    "duration": 8,
-    "delay": 4,
-    "pace": 13.4,
-    "seed": 0,
-    "gap": -1,
-    "t": 8,
-    "distance": 38.898,
-    "contact": false,
-    "offroad": false,
-    "minGap": 3.028,
-    "trafficGap": 3,
-    "nearest": [
-      2.65,
-      29.742,
-      3.554,
-      "opposing",
-      8.84
-    ],
-    "minY": 0,
-    "maxY": 3.62,
-    "stopped": 3.57,
-    "depotSites": 0,
-    "intersections": 0,
-    "holds": [],
-    "stops": 0,
-    "releases": 0,
-    "redEntries": 0,
-    "entries": [],
-    "passes": 1,
-    "returns": 0,
-    "yields": 0,
-    "used": 18
-  },
-  "alternate": {
-    "caseName": "normal",
-    "duration": 165,
-    "delay": 5,
-    "pace": 14.8,
-    "seed": 2,
-    "gap": -1,
-    "t": 165,
-    "distance": 1661.105,
-    "contact": false,
-    "offroad": false,
-    "minGap": 1.534,
-    "trafficGap": 1.36,
-    "nearest": [
-      4.83,
-      54.512,
-      3.596,
-      "truck",
-      0
-    ],
-    "minY": 0,
-    "maxY": 3.6,
-    "stopped": 10.83,
-    "depotSites": 4,
-    "intersections": 6,
-    "holds": [
-      {
-        "i": 0,
-        "t": 18.09,
-        "clearance": 2.401
-      },
-      {
-        "i": 5,
-        "t": 134.38,
-        "clearance": 2.404
-      }
-    ],
-    "stops": 2,
-    "releases": 2,
-    "redEntries": 0,
-    "entries": [
-      {
-        "i": 0,
-        "t": 24.46,
-        "main": "green"
-      },
-      {
-        "i": 1,
-        "t": 43.35,
-        "main": "green"
-      },
-      {
-        "i": 2,
-        "t": 67.81,
-        "main": "green"
-      },
-      {
-        "i": 3,
-        "t": 90.01,
-        "main": "green"
-      },
-      {
-        "i": 4,
-        "t": 114.53,
-        "main": "green"
-      },
-      {
-        "i": 5,
-        "t": 141.87,
-        "main": "green"
-      }
-    ],
-    "passes": 4,
-    "returns": 4,
-    "yields": 2,
-    "used": 1650
+    "used": 2600
   }
 }

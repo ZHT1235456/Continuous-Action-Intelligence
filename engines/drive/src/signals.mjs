@@ -9,7 +9,7 @@ const corona=texture(96,96,g=>{
 })
 const colors={red:[3,.003,.001],amber:[2.4,.51,.002],green:[.002,2.1,.35]}
 
-export function installLights(tile,c,index){
+export function installLights(tile,c,index,urban=null){
   const frame=metal(0x667177,.42,.47),dark=lam(0x101922),edge=lam(0xdadcd4)
   function circuit(){
     const bulbs=Object.keys(colors).map(name=>{
@@ -30,7 +30,7 @@ export function installLights(tile,c,index){
       last=color
     }}
   }
-  const main=circuit(),side=circuit()
+  const main=circuit(),side=circuit(),opposed=urban?circuit():main
   function mast(circuit,x,s,yaw,offset,heads){
     const g=new T.Group()
     tile.add(g);g.position.set(x,0,-s);g.rotation.y=yaw
@@ -54,6 +54,17 @@ export function installLights(tile,c,index){
       })
     }
     consolidate(g)
+  }
+  if(urban){
+    mast(main,0,c+15.5,0,3.53,[0,-3.6])
+    mast(opposed,-10.8,c-15.5,Math.PI,3.53,[0,-3.6])
+    mast(side,-20.9,c+5.4,Math.PI/2,3.53,[0,-3.6])
+    mast(side,10.1,c-5.4,-Math.PI/2,3.53,[0,-3.6])
+    tile.userData.tick=t=>{
+      const {main:through,side:across}=urban(index,t)
+      main.set(through);opposed.set(tile.userData.protectedLeft?'red':through);side.set(across)
+    }
+    return
   }
   mast(main,0,c+ARM,0,2.93,[0,-3.6])
   mast(main,-12.44,c-ARM,Math.PI,2.93,[0,-3.6])

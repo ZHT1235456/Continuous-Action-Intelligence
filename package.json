@@ -1,7 +1,7 @@
 {
   "name":"continuous-action-intelligence",
   "private":true,
-  "version":"2.1.0",
+  "version":"2.2.0",
   "type":"module",
   "scripts":{
     "dev":"vite --host 127.0.0.1 --port 5194 --strictPort",
@@ -11,8 +11,10 @@
     "portable":"tauri build --no-bundle",
     "test":"node --test test/*.test.mjs",
     "smoke":"node scripts/test.mjs",
-    "drive":"node scripts/routes.mjs",
-    "verify":"node scripts/routes.mjs --suite",
+    "drive":"node scripts/city.mjs",
+    "verify":"node scripts/city.mjs --suite",
+    "verify:gaps":"node scripts/city.mjs --stress",
+    "verify:avenue":"node scripts/routes.mjs --suite",
     "live":"node scripts/live.mjs"
   },
   "dependencies":{"three":"0.187.0"},

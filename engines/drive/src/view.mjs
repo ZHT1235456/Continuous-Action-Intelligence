@@ -10,6 +10,7 @@ import {atmosphere,grade} from './atmosphere.mjs'
 import {wetReflection} from './reflection.mjs'
 import {maps} from './maps.mjs'
 import {city,skyline,streetDetail} from './city.mjs'
+import {network} from './network.mjs'
 import {avenue} from './avenue.mjs'
 import {FLEET_SIZE} from '../sim/avenue.mjs'
 import {lighting} from './lights.mjs'
@@ -33,7 +34,7 @@ function dispose(g) {
 }
 const presets={
   film:{angle:0,pitch:0,distance:10},
-  follow:{angle:-.267,pitch:.323,distance:11.66,ahead:9.18,fov:50},
+  follow:{angle:-.285,pitch:.282,distance:10.18,ahead:8.55,fov:49},
   detail:{angle:-.515,pitch:.123,distance:6.87,ahead:1.95,fov:41},
   orbit:{angle:-.61,pitch:.82,distance:23.6,ahead:7.1,fov:47},
   top:{angle:0,pitch:1.565,distance:49,ahead:9.2,fov:49}
@@ -97,7 +98,7 @@ export function setupView(container,marker,video,lens=null) {
     const key=(c.scene==='cross'||c.scene==='ped'||c.scene==='empty')?c.scene+c.marker:'urban'
     if(key!==sceneKey) {
       dispose(street)
-      street=c.continuous?avenue():city(c);scene.add(street);sceneKey=key
+      street=c.scene==='network'?network():c.continuous?avenue():city(c);scene.add(street);sceneKey=key
       lightRig.adjust(street,dusk)
     }
     config=c
@@ -105,7 +106,10 @@ export function setupView(container,marker,video,lens=null) {
   function world(f) {
     const {e,k}=f
     const t=k/100
-    if(config.continuous){street.userData.place(e.x,t);distant.position.z=-e.x}
+    if(f.segments){
+      street.userData.place(f,t)
+      distant.position.set(-e.y,0,-e.x)
+    }else if(config.continuous){street.userData.place(e.x,t);distant.position.z=-e.x}
     pose(ego,e,t)
     lightRig.update(f)
     const walk=hasWalkway(config.scene)
@@ -124,14 +128,15 @@ export function setupView(container,marker,video,lens=null) {
       const m=a.kind==='opposing'?opposing[a.slot]:a.kind==='ped'?person:a.kind==='truck'?van:cars[a.id-1]
       if(!m)continue
       m.visible=true;pose(m,a,t)
-      if(a.kind==='ped')m.position.y=pavementHeight(m.position.x)
+      if(a.kind==='ped')m.position.y=f.segments?(a.base??0):pavementHeight(m.position.x)
     }
-    streetDetail(street,e.x)
+    streetDetail(street,f.station??e.x)
     const z=-Math.round((e.x+13)*16)/16
     if(dusk)sun.position.set(-4.65,12.7,z-78)
     else sun.position.set(-27,72,z-59)
     sun.target.position.set(0,0,z)
-    reflect?.(street,e.x,dusk)
+    if(f.segments){sun.position.x-=e.y;sun.target.position.x=-e.y}
+    reflect?.(street,f.station??e.x,dusk)
   }
   // Render a second optical view of this exact world. No plan, projected
   // occupancy, labels or third-person camera transforms enter the RGB frame.
@@ -210,7 +215,7 @@ export function setupView(container,marker,video,lens=null) {
       const slim=clamp((1.17-aspect)/.75,0,1)
       const correction=selected==='follow'?.164*clamp((.98-aspect)/.62,0,1):detail?.176*slim:0
       const zoom=clamp((cam.distance-4.7)/(presets[selected].distance-4.7),.05,1)
-      const rawHeading=selected==='top'?0:cam.angle+e.psi*.42+correction-.31*intro
+      const rawHeading=selected==='top'?0:cam.angle+(f.segments?0:e.psi*.42)+correction-.31*intro
       const sideView=clamp((.83-Math.cos(rawHeading))/.53,0,1)
       const shallow=detail?Math.max(slim,clamp((795-w+inset)/300,0,1)):0
       const ahead=selected==='top'?cam.ahead:cam.ahead*zoom*(1-.78*shallow)*(1-.79*sideView)*(1-.72*intro)
@@ -219,9 +224,10 @@ export function setupView(container,marker,video,lens=null) {
       const pitch=cam.pitch-.19*intro
       const scale=distance*Math.cos(pitch)
       const angle=detail||selected==='follow'
-        ?chaseHeading(rawHeading,e.y,scale,cam.angle-presets[selected].angle)
+        ?chaseHeading(rawHeading,f.segments?1.3:e.y,scale,cam.angle-presets[selected].angle)
         :rawHeading
-      const dx=Math.sin(angle),dz=Math.cos(angle)
+      const axis=f.segments?e.psi:0
+      const dx=Math.sin(angle+axis),dz=Math.cos(angle+axis)
       // A pivot around the road tangent keeps the car stable while orbiting.
       const shift=selected==='top'?0:0.85
       camera.position.set(-e.y+scale*dx,distance*Math.sin(pitch)+shift,-e.x+scale*dz-(selected==='top'?ahead:0))
@@ -232,7 +238,9 @@ export function setupView(container,marker,video,lens=null) {
       }
       camera.fov=cam.fov-9*intro
       const up=detail?.778-.19*sideView:.508+(1-zoom)*.24+.24*intro
-      camera.lookAt(-e.y-ahead*dx*.38,up,-e.x-ahead*dz)
+      const aim=axis+angle*.38
+      if(f.segments&&selected!=='top')camera.lookAt(-e.y-ahead*Math.sin(aim),up,-e.x-ahead*Math.cos(aim))
+      else camera.lookAt(-e.y-ahead*dx*.38,up,-e.x-ahead*dz)
     }
     // Move the optical centre into the open part of the HUD, keeping the whole
     // canvas rendered behind the glass. The target label uses this same camera.

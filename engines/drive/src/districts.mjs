@@ -31,7 +31,7 @@ function girder(b,color,x,s,y,X,S,Y,w,d=w){
   b.box(color,(x+X)/2,(y+Y)/2,-(s+S)/2,len,w,d,Math.atan2(ds,dx),Math.asin(dy/len))
 }
 
-function observationWheel(b,s,radius){
+export function observationWheel(b,s,radius){
   const x=radius+11,h=radius+5,ivory=0xf4ebd5,blue=0x126a80
   const z=-s
   b.box(0x536066,x,.39,z,2*radius+6,.91,15)
@@ -109,7 +109,7 @@ const dial=texture(384,384,g=>{
   for(let i=0;i<12;i++){g.fillRect(-7,-165,14,31);g.rotate(Math.PI/6)}
   g.rotate(.97);g.fillRect(-6,-130,12,136);g.rotate(-2.02);g.fillRect(-9,-104,18,112)
 })
-function clockTower(b,x,s){
+export function clockTower(b,x,s){
   b.define('dial',new T.PlaneGeometry(),flat(0xffffff,{map:dial}))
   b.add('brick',0xc88967,x,13,-s,8.6,26,8.6)
   for(const y of [4.4,14,21,26.4,33.9,35.1])b.box(0xe5d0ae,x,y,-s,9.31,.61,9.31)
@@ -123,7 +123,7 @@ function clockTower(b,x,s){
   for(let j=0;j<14;j++)b.box(0x366261,x,35.61+j*.61,-s,9-.59*j,.64,9-.59*j)
   b.add('pole',0xdab975,x,45,-s,.16,5,.16)
 }
-function skywalk(b,s,h){
+export function skywalk(b,s,h){
   b.box(0x264653,-6.22,h,-s,33,3.7,5)
   for(const j of [-1,1]){
     b.add('curtain',0x42697f,-6.22,h,-s+2.51*j,32.5,3.3,1,j>0?0:Math.PI)

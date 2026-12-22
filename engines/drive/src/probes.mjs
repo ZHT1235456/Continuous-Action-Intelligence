@@ -34,7 +34,8 @@ export function streetProbes(renderer,scene,globe,overlays,sun,ego,traffic){
         uniform float weightB;
         vec3 proxy(vec3 origin,vec3 ray){
           vec3 boundary=mix(vec3(-19.,.01,-55.),vec3(7.55,23.,55.),step(vec3(.0),ray));
-          boundary.z+=origin.z;
+          boundary.xz+=origin.xz;
+          boundary.x=origin.x+mix(-15.,15.,step(0.,ray.x));
           vec3 t=(boundary-origin)/(ray+vec3(.00001));
           return origin+ray*min(min(t.x,t.y),min(t.z,54.));
         }
@@ -65,7 +66,8 @@ export function streetProbes(renderer,scene,globe,overlays,sun,ego,traffic){
   let streetID=-1,previousLight
   function capture(cell,anchor,street){
     const {lens}=cell
-    lens.position.set(-1.77,1.43,-anchor)
+    const p=street.userData.anchor?.(anchor)
+    lens.position.set(-(p?.y??1.77),1.43,-(p?.x??anchor))
     const visible=traffic.map(m=>m.visible),hud=overlays.visible
     const s=renderer.shadowMap,oldUpdate=s.autoUpdate
     const road=street.userData.surface
