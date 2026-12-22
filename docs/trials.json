@@ -10,60 +10,60 @@
     "cross": true,
     "gap": -1,
     "t": 70,
-    "distance": 556.525,
+    "distance": 557.931,
     "contact": false,
     "offroad": false,
     "minGap": 1.506,
     "trafficGap": 1.4,
-    "pedGap": 6.461,
+    "pedGap": 6.419,
     "stops": 1,
     "releases": 1,
     "redEntries": 0,
-    "stopped": 5.59,
+    "stopped": 7.16,
     "people": 1,
-    "cars": 1,
+    "cars": 2,
     "greenPedWait": 4.16,
     "greenCarWait": 0,
     "queue": false,
-    "paintUpdates": 55,
+    "paintUpdates": 57,
     "passes": 2,
     "returns": 1,
-    "bend": 0.526,
-    "offset": 0.178,
+    "bend": 0.527,
+    "offset": 0.194,
     "entries": [
       {
         "i": 0,
-        "t": 28.74,
+        "t": 28.73,
         "main": "green"
       },
       {
         "i": 1,
-        "t": 53.17,
+        "t": 53.04,
         "main": "green"
       }
     ],
     "turns": [
       {
         "dir": 1,
-        "angle": 1.498,
-        "at": 197.474
+        "angle": 1.485,
+        "at": 197.123
       },
       {
         "dir": -1,
-        "angle": -1.398,
-        "at": 423.821
+        "angle": -1.386,
+        "at": 423.631
       }
     ],
     "completed": [
       {
         "index": 0,
         "dir": 1,
-        "t": 34.46
+        "t": 34.35
       },
       {
         "index": 1,
         "dir": -1,
-        "t": 57.2
+        "t": 57.08
       }
     ],
     "used": 437
@@ -79,60 +79,60 @@
     "cross": true,
     "gap": -1,
     "t": 65,
-    "distance": 530.368,
+    "distance": 529.539,
     "contact": false,
     "offroad": false,
     "minGap": 1.514,
     "trafficGap": 1.4,
-    "pedGap": 5.908,
+    "pedGap": 5.876,
     "stops": 1,
     "releases": 1,
     "redEntries": 0,
-    "stopped": 7.6,
+    "stopped": 7.49,
     "people": 1,
     "cars": 2,
     "greenPedWait": 4,
     "greenCarWait": 0,
     "queue": false,
-    "paintUpdates": 89,
+    "paintUpdates": 93,
     "passes": 2,
     "returns": 1,
-    "bend": 0.526,
-    "offset": 0.187,
+    "bend": 0.527,
+    "offset": 0.189,
     "entries": [
       {
         "i": 0,
-        "t": 28.48,
+        "t": 28.47,
         "main": "green"
       },
       {
         "i": 1,
-        "t": 51.45,
+        "t": 51.53,
         "main": "green"
       }
     ],
     "turns": [
       {
         "dir": 1,
-        "angle": 1.485,
-        "at": 197.184
+        "angle": 1.486,
+        "at": 197.25
       },
       {
         "dir": -1,
-        "angle": -1.378,
-        "at": 423.694
+        "angle": -1.395,
+        "at": 423.837
       }
     ],
     "completed": [
       {
         "index": 0,
         "dir": 1,
-        "t": 34.16
+        "t": 34.25
       },
       {
         "index": 1,
         "dir": -1,
-        "t": 55.47
+        "t": 55.53
       }
     ],
     "used": 650
@@ -148,60 +148,60 @@
     "cross": true,
     "gap": -1,
     "t": 70,
-    "distance": 533.79,
+    "distance": 534.139,
     "contact": false,
     "offroad": false,
     "minGap": 1.528,
     "trafficGap": 1.4,
-    "pedGap": 5.512,
+    "pedGap": 5.509,
     "stops": 1,
     "releases": 1,
     "redEntries": 0,
-    "stopped": 5.85,
+    "stopped": 5.86,
     "people": 1,
     "cars": 2,
     "greenPedWait": 3.9,
     "greenCarWait": 0,
     "queue": false,
-    "paintUpdates": 91,
+    "paintUpdates": 90,
     "passes": 2,
     "returns": 1,
     "bend": 0.526,
-    "offset": 0.102,
+    "offset": 0.106,
     "entries": [
       {
         "i": 0,
-        "t": 28.3,
+        "t": 28.31,
         "main": "green"
       },
       {
         "i": 1,
-        "t": 54.68,
+        "t": 54.7,
         "main": "green"
       }
     ],
     "turns": [
       {
         "dir": 1,
-        "angle": 1.474,
-        "at": 196.866
+        "angle": 1.494,
+        "at": 197.447
       },
       {
         "dir": -1,
-        "angle": -1.394,
-        "at": 423.769
+        "angle": -1.373,
+        "at": 423.525
       }
     ],
     "completed": [
       {
         "index": 0,
         "dir": 1,
-        "t": 34.07
+        "t": 34.08
       },
       {
         "index": 1,
         "dir": -1,
-        "t": 58.71
+        "t": 58.76
       }
     ],
     "used": 700
@@ -217,22 +217,22 @@
     "cross": true,
     "gap": 3.1,
     "t": 65,
-    "distance": 515.401,
+    "distance": 516.543,
     "contact": false,
     "offroad": false,
-    "minGap": 1.527,
+    "minGap": 1.528,
     "trafficGap": 1.4,
-    "pedGap": 5.729,
+    "pedGap": 5.763,
     "stops": 1,
     "releases": 1,
     "redEntries": 0,
-    "stopped": 6.58,
+    "stopped": 6.57,
     "people": 1,
     "cars": 1,
     "greenPedWait": 4,
     "greenCarWait": 0,
     "queue": false,
-    "paintUpdates": 92,
+    "paintUpdates": 89,
     "passes": 2,
     "returns": 1,
     "bend": 0.527,
@@ -245,32 +245,32 @@
       },
       {
         "i": 1,
-        "t": 52.2,
+        "t": 52.18,
         "main": "green"
       }
     ],
     "turns": [
       {
         "dir": 1,
-        "angle": 1.494,
-        "at": 197.453
+        "angle": 1.493,
+        "at": 197.415
       },
       {
         "dir": -1,
-        "angle": -1.393,
-        "at": 423.792
+        "angle": -1.367,
+        "at": 423.43
       }
     ],
     "completed": [
       {
         "index": 0,
         "dir": 1,
-        "t": 34.18
+        "t": 34.19
       },
       {
         "index": 1,
         "dir": -1,
-        "t": 56.2
+        "t": 56.18
       }
     ],
     "used": 642
@@ -286,60 +286,60 @@
     "cross": true,
     "gap": 30,
     "t": 65,
-    "distance": 510.205,
+    "distance": 513.449,
     "contact": false,
     "offroad": false,
-    "minGap": 1.528,
+    "minGap": 1.526,
     "trafficGap": 1.4,
-    "pedGap": 5.814,
+    "pedGap": 5.773,
     "stops": 1,
     "releases": 1,
     "redEntries": 0,
-    "stopped": 6.77,
+    "stopped": 6.86,
     "people": 1,
     "cars": 2,
     "greenPedWait": 4,
     "greenCarWait": 0,
     "queue": false,
-    "paintUpdates": 86,
+    "paintUpdates": 84,
     "passes": 2,
     "returns": 1,
-    "bend": 0.527,
+    "bend": 0.526,
     "offset": 0.178,
     "entries": [
       {
         "i": 0,
-        "t": 28.43,
+        "t": 28.42,
         "main": "green"
       },
       {
         "i": 1,
-        "t": 52.61,
+        "t": 52.48,
         "main": "green"
       }
     ],
     "turns": [
       {
         "dir": 1,
-        "angle": 1.489,
-        "at": 197.253
+        "angle": 1.494,
+        "at": 197.404
       },
       {
         "dir": -1,
-        "angle": -1.389,
-        "at": 423.764
+        "angle": -1.368,
+        "at": 423.427
       }
     ],
     "completed": [
       {
         "index": 0,
         "dir": 1,
-        "t": 34.41
+        "t": 34.39
       },
       {
         "index": 1,
         "dir": -1,
-        "t": 56.61
+        "t": 56.47
       }
     ],
     "used": 642
@@ -355,22 +355,22 @@
     "cross": true,
     "gap": -1,
     "t": 67,
-    "distance": 546.008,
+    "distance": 548.252,
     "contact": false,
     "offroad": false,
-    "minGap": 1.485,
+    "minGap": 1.489,
     "trafficGap": 1.4,
-    "pedGap": 5.822,
+    "pedGap": 5.828,
     "stops": 1,
     "releases": 1,
     "redEntries": 0,
-    "stopped": 7.12,
+    "stopped": 7.01,
     "people": 1,
-    "cars": 2,
+    "cars": 1,
     "greenPedWait": 4,
     "greenCarWait": 0,
     "queue": false,
-    "paintUpdates": 76,
+    "paintUpdates": 78,
     "passes": 2,
     "returns": 1,
     "bend": 0.528,
@@ -378,37 +378,37 @@
     "entries": [
       {
         "i": 0,
-        "t": 28.43,
+        "t": 28.44,
         "main": "green"
       },
       {
         "i": 1,
-        "t": 50.7,
+        "t": 50.49,
         "main": "green"
       }
     ],
     "turns": [
       {
         "dir": -1,
-        "angle": -1.369,
-        "at": 179.807
+        "angle": -1.394,
+        "at": 180.188
       },
       {
         "dir": 1,
-        "angle": 1.476,
-        "at": 423.468
+        "angle": 1.48,
+        "at": 423.609
       }
     ],
     "completed": [
       {
         "index": 0,
         "dir": -1,
-        "t": 32.48
+        "t": 32.51
       },
       {
         "index": 1,
         "dir": 1,
-        "t": 55.97
+        "t": 55.75
       }
     ],
     "used": 670
@@ -424,7 +424,7 @@
     "cross": false,
     "gap": -1,
     "t": 38,
-    "distance": 286.896,
+    "distance": 286.952,
     "contact": false,
     "offroad": false,
     "minGap": 5.074,
@@ -433,36 +433,36 @@
     "stops": 1,
     "releases": 1,
     "redEntries": 0,
-    "stopped": 6.4,
+    "stopped": 6.39,
     "people": 0,
     "cars": 0,
     "greenPedWait": 0,
     "greenCarWait": 0,
     "queue": false,
-    "paintUpdates": 58,
+    "paintUpdates": 59,
     "passes": 0,
     "returns": 0,
-    "bend": 0.526,
+    "bend": 0.527,
     "offset": 0.188,
     "entries": [
       {
         "i": 0,
-        "t": 24.44,
+        "t": 24.43,
         "main": "green"
       }
     ],
     "turns": [
       {
         "dir": 1,
-        "angle": 1.49,
-        "at": 196.606
+        "angle": 1.492,
+        "at": 196.665
       }
     ],
     "completed": [
       {
         "index": 0,
         "dir": 1,
-        "t": 30.21
+        "t": 30.2
       }
     ],
     "used": 380
@@ -478,45 +478,45 @@
     "cross": true,
     "gap": -1,
     "t": 38,
-    "distance": 287.562,
+    "distance": 288.139,
     "contact": false,
     "offroad": false,
-    "minGap": 1.528,
+    "minGap": 1.526,
     "trafficGap": 1.4,
     "pedGap": null,
     "stops": 1,
     "releases": 1,
     "redEntries": 0,
-    "stopped": 2.76,
+    "stopped": 2.87,
     "people": 0,
     "cars": 1,
     "greenPedWait": 0,
     "greenCarWait": 0,
     "queue": false,
-    "paintUpdates": 63,
+    "paintUpdates": 62,
     "passes": 1,
     "returns": 1,
-    "bend": 0.526,
+    "bend": 0.527,
     "offset": 0.181,
     "entries": [
       {
         "i": 0,
-        "t": 24.41,
+        "t": 24.4,
         "main": "green"
       }
     ],
     "turns": [
       {
         "dir": 1,
-        "angle": 1.49,
-        "at": 197.28
+        "angle": 1.473,
+        "at": 196.778
       }
     ],
     "completed": [
       {
         "index": 0,
         "dir": 1,
-        "t": 30.21
+        "t": 30.18
       }
     ],
     "used": 380
@@ -532,22 +532,22 @@
     "cross": true,
     "gap": -1,
     "t": 38,
-    "distance": 241.904,
+    "distance": 241.863,
     "contact": false,
     "offroad": false,
-    "minGap": 1.528,
+    "minGap": 1.526,
     "trafficGap": 1.4,
     "pedGap": null,
     "stops": 1,
     "releases": 1,
     "redEntries": 0,
-    "stopped": 6.4,
+    "stopped": 6.47,
     "people": 0,
     "cars": 1,
     "greenPedWait": 0,
     "greenCarWait": 3.6,
     "queue": true,
-    "paintUpdates": 62,
+    "paintUpdates": 61,
     "passes": 1,
     "returns": 1,
     "bend": 0.509,
@@ -555,15 +555,15 @@
     "entries": [
       {
         "i": 0,
-        "t": 28,
+        "t": 28.01,
         "main": "green"
       }
     ],
     "turns": [
       {
         "dir": 1,
-        "angle": 1.491,
-        "at": 197.321
+        "angle": 1.49,
+        "at": 197.299
       }
     ],
     "completed": [
@@ -586,180 +586,180 @@
     "cross": true,
     "gap": -1,
     "t": 260,
-    "distance": 2358.152,
+    "distance": 2352.946,
     "contact": false,
     "offroad": false,
-    "minGap": 1.526,
+    "minGap": 1.227,
     "trafficGap": 1.4,
-    "pedGap": 4.9,
+    "pedGap": 5.697,
     "stops": 1,
     "releases": 1,
     "redEntries": 0,
-    "stopped": 9.47,
+    "stopped": 9.5,
     "people": 5,
-    "cars": 4,
-    "greenPedWait": 6.34,
+    "cars": 3,
+    "greenPedWait": 6.29,
     "greenCarWait": 0,
     "queue": false,
-    "paintUpdates": 408,
+    "paintUpdates": 404,
     "passes": 6,
     "returns": 6,
     "bend": 0.564,
-    "offset": 0.206,
+    "offset": 0.208,
     "entries": [
       {
         "i": 0,
-        "t": 28.43,
+        "t": 28.42,
         "main": "green"
       },
       {
         "i": 1,
-        "t": 52.18,
+        "t": 52.2,
         "main": "green"
       },
       {
         "i": 2,
-        "t": 74.35,
+        "t": 74.47,
         "main": "green"
       },
       {
         "i": 3,
-        "t": 100.99,
+        "t": 100.98,
         "main": "green"
       },
       {
         "i": 4,
-        "t": 126.49,
+        "t": 126.39,
         "main": "green"
       },
       {
         "i": 5,
-        "t": 148.66,
+        "t": 148.32,
         "main": "amber"
       },
       {
         "i": 6,
-        "t": 171.03,
+        "t": 170.63,
         "main": "green"
       },
       {
         "i": 7,
-        "t": 193.39,
+        "t": 192.95,
         "main": "green"
       },
       {
         "i": 8,
-        "t": 216.71,
+        "t": 216.22,
         "main": "green"
       },
       {
         "i": 9,
-        "t": 240.05,
+        "t": 240.4,
         "main": "green"
       }
     ],
     "turns": [
       {
         "dir": 1,
-        "angle": 1.488,
-        "at": 197.207
+        "angle": 1.493,
+        "at": 197.379
       },
       {
         "dir": -1,
-        "angle": -1.367,
-        "at": 423.413
+        "angle": -1.388,
+        "at": 423.73
       },
       {
         "dir": 0,
         "angle": 0.001,
-        "at": 645.849
+        "at": 645.713
       },
       {
         "dir": -1,
-        "angle": -1.378,
-        "at": 846.997
+        "angle": -1.386,
+        "at": 847.05
       },
       {
         "dir": 1,
-        "angle": 1.473,
-        "at": 1075.85
+        "angle": 1.493,
+        "at": 1076.44
       },
       {
         "dir": 0,
         "angle": 0,
-        "at": 1312.898
+        "at": 1312.372
       },
       {
         "dir": 1,
-        "angle": 1.472,
-        "at": 1545.055
+        "angle": 1.474,
+        "at": 1545.058
       },
       {
         "dir": -1,
-        "angle": -1.362,
-        "at": 1759.362
+        "angle": -1.377,
+        "at": 1759.566
       },
       {
         "dir": -1,
-        "angle": -1.389,
-        "at": 1972.59
+        "angle": -1.365,
+        "at": 1972.274
       },
       {
         "dir": 1,
-        "angle": 1.486,
-        "at": 2202.951
+        "angle": 1.479,
+        "at": 2202.679
       }
     ],
     "completed": [
       {
         "index": 0,
         "dir": 1,
-        "t": 34.22
+        "t": 34.19
       },
       {
         "index": 1,
         "dir": -1,
-        "t": 56.18
+        "t": 56.21
       },
       {
         "index": 2,
         "dir": 0,
-        "t": 78.22
+        "t": 78.33
       },
       {
         "index": 3,
         "dir": -1,
-        "t": 105.05
+        "t": 105.03
       },
       {
         "index": 4,
         "dir": 1,
-        "t": 132.09
+        "t": 131.7
       },
       {
         "index": 5,
         "dir": 0,
-        "t": 152.51
+        "t": 152.16
       },
       {
         "index": 6,
         "dir": 1,
-        "t": 176.29
+        "t": 175.89
       },
       {
         "index": 7,
         "dir": -1,
-        "t": 197.39
+        "t": 196.95
       },
       {
         "index": 8,
         "dir": -1,
-        "t": 220.61
+        "t": 220.18
       },
       {
         "index": 9,
         "dir": 1,
-        "t": 245.72
+        "t": 246.16
       }
     ],
     "used": 2600

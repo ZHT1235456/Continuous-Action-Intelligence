@@ -5,7 +5,9 @@ import {UrbanDrive} from '../engines/drive/sim/urban.mjs'
 import {StreetPilot} from '../engines/drive/flow/street-pilot.mjs'
 import {checkPacket} from '../engines/drive/vla/brain.mjs'
 import {ROI} from '../engines/drive/vla/lamps.mjs'
-import {ROWS,direction} from '../engines/drive/vla/street-eye.mjs'
+import {cruiseRoute} from '../engines/drive/sim/itinerary.mjs'
+import {guidance} from '../src/navigation.mjs'
+import {ROWS} from '../engines/drive/vla/street-eye.mjs'
 import {RGB} from '../engines/drive/vla/pixels.mjs'
 import {DT} from '../engines/drive/sim/physics.mjs'
 
@@ -81,24 +83,42 @@ test('delayed guides are rotated and translated only by motion since the shutter
   assert.equal(n.register(frame,0),frame)
 })
 
-test('arrow vote follows image orientation and rejects a blank panel',()=>{
-  const pair={span:36,x:256,y:85,color:'amber'}
-  const sky=new Uint8ClampedArray(ROI.w*ROI.h*4)
-  assert.equal(direction(sky,pair),null)
-  for(const dir of [1,0,-1]){
-    for(let y=51;y<=74;y++)for(let x=244;x<268;x++){
-      const white=Math.abs(x-255.5+dir*4)<3
-      sky.set(white?[238,240,242,255]:[8,84,181,255],4*((y-ROI.y)*ROI.w+x-ROI.x))
+test('navigation counts the curved approach and advances only at the exit',()=>{
+  for(const mirror of [-1,1]){
+    const grid=new Grid(mirror),leg=grid.get(0)
+    const nav=s=>guidance({l:leg,s},2.31)
+    assert.ok(nav(0).metres>leg.end-2.31)
+    assert.equal(nav(0).dir,mirror)
+    let last=nav(0).metres
+    for(let i=1;i<=leg.end;i++){
+      const distance=nav(i).metres
+      assert.ok(distance<=last&&distance>=0)
+      last=distance
     }
-    assert.equal(direction(sky,pair),dir)
+    assert.ok(nav(leg.end+1).inside)
+    assert.equal(guidance({l:grid.get(1),s:0},2.31).dir,-mirror)
+    assert.equal(guidance({l:grid.get(2),s:0},2.31).dir,0)
   }
 })
 
-test('red holds, green with a person or vehicle still holds, clearing allows the voted turn',()=>{
+test('route intent cannot initiate a turn without visual registration and a permissive signal',()=>{
+  const nav=cruiseRoute()
+  const n=new StreetPilot(nav)
+  const sample=light=>({light,street:{red:0,moving:0,person:null}})
+  for(let i=0;i<8;i++)n.intersection(sample(null),8,0)
+  assert.equal(n.intent,null);assert.equal(n.turn,null)
+  for(let i=0;i<4;i++)n.intersection(sample({color:'red',d:3}),0,0)
+  assert.equal(n.intent,1);assert.equal(n.turn,null)
+  const missing=new StreetPilot()
+  for(let i=0;i<6;i++)missing.intersection(sample({color:'green',d:3}),0,0)
+  assert.equal(missing.turn,null)
+})
+
+test('red holds, green with a person or vehicle still holds, clearing allows the navigation turn',()=>{
   for(const dir of [1,-1,0])for(const person of [true,false]){
-    const n=new StreetPilot()
+    const n=new StreetPilot(()=>dir)
     const observe=(color,occupied)=>n.intersection({
-      light:{color,d:3.1},street:{sign:dir,red:occupied&&!person?55:0,
+      light:{color,d:3.1},street:{red:occupied&&!person?55:0,
         person:occupied&&person?{x:256,count:80,h:16}:null,moving:0}
     },0,0)
     for(let j=0;j<4;j++)observe('red',false)

@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {flat,lam,block,metal,texture,sticker,Batch} from './art.mjs'
+import {flat,lam,Batch} from './art.mjs'
 import {maps} from './maps.mjs'
 import {blockNoise,roadShader,river} from './road.mjs'
 import {batches,building,tower} from './architecture.mjs'
@@ -11,33 +11,12 @@ import {retire} from './avenue.mjs'
 import {lane,corner,phase,toWorld,QUARTER} from '../sim/boulevard.mjs'
 import {rng} from '../sim/math.mjs'
 
-const directions=new Map()
-function board(turn){
-  if(!directions.has(turn))directions.set(turn,texture(512,512,(g,w,h)=>{
-    g.fillStyle='#f4f6ee';g.fillRect(0,0,w,h)
-    g.fillStyle='#0654b5';g.fillRect(11,11,490,490)
-    g.fillStyle='#fff'
-    g.translate(256,256)
-    if(turn<0)g.scale(-1,1)
-    const arrow=turn?[[68,180],[68,-85],[-52,-85],[-52,-180],[-206,-44],[-52,92],[-52,2],[-17,2],[-17,180]]:
-      [[-44,189],[44,189],[44,-32],[134,-32],[0,-198],[-134,-32],[-44,-32]]
-    g.beginPath()
-    for(const [x,y] of arrow)g.lineTo(x,y)
-    g.closePath();g.fill()
-  }))
-  return directions.get(turn)
-}
 function indication(group,l){
   const pole=new T.Group()
   group.add(pole)
   pole.position.x=-l.shift
-  const z=-l.end-30.5
   pole.userData.protectedLeft=l.turn>0
   installLights(pole,l.end+15,l.i,phase)
-  const frame=metal(0x485259)
-  for(const x of [-1.16,-2.44])block(pole,frame,x,7.2,z,.087,2.1,.08)
-  block(pole,frame,-1.8,7.79,z,2.5,2.5,.14,.058)
-  sticker(pole,flat(0xffffff,{map:board(l.turn)}),-1.8,7.79,z+.075,2.44,2.44)
   group.userData.tick=pole.userData.tick
 }
 

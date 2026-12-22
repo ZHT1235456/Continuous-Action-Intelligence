@@ -28,7 +28,7 @@ export async function cityCamera(){
         series.push({t,i:l.i,s,d,error,v:e.v,a:e.a,delta:e.delta,mode:n.mode,
           estimate:n.offset,fit:n.fit?.y,bar:n.junction,color:n.light.color,intent:n.intent,
           turn:n.turn?.dir,progress:n.turn?.progress,person:n.walk,cross:n.cross,truck:n.range,
-          sign:vis?.street?.sign,seen:vis?.street?.person,car:vis?.street?.red,board:vis?.board,
+          seen:vis?.street?.person,car:vis?.street?.red,board:vis?.board,
           panel:vis?.street?.panel,adj:vis?.objects[2]?.p,p:vis?.objects[0]?.p,dist:vis?.objects[0]?.d,raw:vis?.light?.d})
       }
       if(e.v<.12)stopped++

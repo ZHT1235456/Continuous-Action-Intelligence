@@ -1,5 +1,6 @@
 import {Drive} from './stream.mjs'
 import {Grid,phase,BAR} from './boulevard.mjs'
+import {cruiseRoute} from './itinerary.mjs'
 import {cityActors} from './city-traffic.mjs'
 import {StreetPilot} from '../flow/street-pilot.mjs'
 import {DT,integrate,separation} from './physics.mjs'
@@ -8,8 +9,9 @@ export class UrbanDrive extends Drive{
   constructor(speed=13.4,seed=0,options={}){
     super(speed,seed,options)
     this.options=options
-    this.navigator=new StreetPilot()
-    this.grid=new Grid(options.mirror??1)
+    const route=cruiseRoute(options.mirror)
+    this.navigator=new StreetPilot(route)
+    this.grid=new Grid(options.mirror,route)
     this.loc=this.grid.locate(0,this.e)
     this.completed=[]
     this.maxOffset=this.bend=0

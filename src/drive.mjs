@@ -1,3 +1,4 @@
+import {guidance,navigation} from './navigation.mjs'
 import {stage} from './stage.mjs'
 import {preload} from '../engines/drive/src/assets.mjs'
 import {setupView} from '../engines/drive/src/view.mjs'
@@ -9,6 +10,7 @@ const speeds=[13.4,11,14.8]
 const labels=['标准巡航','舒缓巡航','快速巡航']
 const start=0
 const ui=stage('drive',labels,start)
+const paintRoute=navigation()
 
 async function open(){
   await preload()
@@ -65,11 +67,9 @@ async function open(){
       !driver.count?['等待画面','road']:k-driver.plan.stamp>=driver.life?['保护制动','brake']:
       n.light.hold?(n.light.color==='amber'?['黄灯减速','brake']:e.v<.17?['红灯等候','pause']:['红灯减速','brake']):
       n.walk?['礼让行人','brake']:n.cross?['路口让行','brake']:
-      n.turn?.dir===1?['路口左转','turnLeft']:n.turn?.dir===-1?['路口右转','turn']:
-      n.turn?['路口直行','road']:e.v<.17?['停车等候','pause']:
+      n.turn?['路口通行','road']:e.v<.17?['停车等候','pause']:
       n.mode==='pass'?(n.offset<3.15?['向左变道','turnLeft']:['绕过障碍','road']):
       n.mode==='return'?['返回右道','turn']:
-      n.intent===1?['准备左转','turnLeft']:n.intent===-1?['准备右转','turn']:
       n.light.color==='green'&&n.light.distance<34?['绿灯通行','road']:
       n.junction!==null&&n.junction<30?['路口通行','road']:
       Math.abs(e.delta)>.028&&e.v>2?[e.delta>0?'左弯行驶':'右弯行驶',e.delta>0?'turnLeft':'turn']:
@@ -77,6 +77,7 @@ async function open(){
     return {t:k/100,phase,distance:path,speed:e.v*3.6,scene:'network',used:driver.count,
       age:driver.plan?(k-driver.plan.stamp)/100:null,contact:hit,interrupted:k<freeze,
       learned:!!driver.plan?.learned?.trafficProb,started:!!received,offroad:road,x:e.x,y:e.y,
+      navigation:guidance(sim.loc,e.hl),
       mode:n.mode,passes:n.passes,returns:n.returned,yields:n.yields,cruise:sim.cruise,
       light:n.light.color,stopLine:n.light.distance,stops:n.light.stops,releases:n.light.releases,redEntries:sim.redEntries,
       pedestrians:n.people,vehicles:n.cars,turn:n.turn?.dir,completed:sim.completed.length,
@@ -100,7 +101,9 @@ async function open(){
       const f=sim.capture()
       optics.intro=ui.opening(sim.k/100)
       view.render(f,null,[],optics,0)
-      ui.paint(info())
+      const state=info()
+      paintRoute(f,sim.loc,state.navigation)
+      ui.paint(state)
 
     }
     requestAnimationFrame(loop)

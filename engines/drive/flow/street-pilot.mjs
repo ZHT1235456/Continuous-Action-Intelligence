@@ -7,14 +7,14 @@ import {WB,DT} from '../sim/physics.mjs'
 // Visual registration fixes a temporary frame at the entry to a junction.
 // Wheel travel and yaw increments propagate it while lane paint is occluded.
 export class StreetPilot{
-  constructor(){
+  constructor(nextExit=()=>null){
+    this.nextExit=nextExit
     this.light=new LightTrack()
     this.mode='keep'
     this.motion=[]
     this.odometer=this.offset=this.heading=this.curve=this.delta=this.steer=0
     this.passes=this.returned=this.yields=this.people=this.cars=0
     this.walk=this.cross=this.paintUpdates=this.boardVotes=0
-    this.ballots=[]
     this.turns=[]
     this.intent=null
     this.turn=null
@@ -120,14 +120,14 @@ export class StreetPilot{
     const {light:pair,street}=visual
     const signal=pair&&pair.d>=-1&&pair.d<54&&!(visual.board&&pair.color==='amber')?pair:null
     this.light.observe(signal,v,v*age)
-    if(signal&&street.sign!==null&&signal.d<45){
-      this.ballots.push(street.sign)
-      if(this.ballots.length>9)this.ballots.shift()
-      const count=a=>this.ballots.filter(k=>k===a).length
-      for(const dir of [0,1,-1])if(count(dir)>=2&&count(dir)>this.ballots.length/2)this.intent=dir
-    }
     const bar=this.junction=this.light.distance
-    if(bar===null)return
+    if(bar===null){this.intent=null;return}
+    // A navigation instruction supplies intent only. Recognition of the
+    // junction, stopping, yielding and turn entry still require the camera.
+    if(this.intent===null&&bar<45){
+      const dir=this.nextExit(this.turns.length)
+      if(dir===0||dir===1||dir===-1)this.intent=dir
+    }
     const w=street.person,depth=bar+6.15
     // Project the detected torso back onto the crosswalk at the estimated
     // depth. Watch the approach side as well as the current swept width.
@@ -150,7 +150,7 @@ export class StreetPilot{
       this.light.distance=this.light.color=this.junction=null
       this.light.hold=this.light.committed=this.light.stationary=false
       this.light.goVotes=0
-      this.intent=null;this.ballots=[]
+      this.intent=null
       this.steer=0
     }
   }

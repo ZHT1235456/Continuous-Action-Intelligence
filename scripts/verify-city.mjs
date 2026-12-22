@@ -25,7 +25,7 @@ export function verifyCity(results){
    const expected=[r.mirror,-r.mirror,0].slice(0,r.duration>=80?3:r.duration>=60?2:1)
    assert.deepEqual(r.completed.slice(0,expected.length).map(c=>c.dir),expected,id+' exits')
    assert.deepEqual(r.turns.slice(0,expected.length).map(c=>c.dir),expected,id+' pilot choices')
-   for(const exit of r.completed)assert.equal(exit.dir,r.turns[exit.index]?.dir,id+' route disagrees with visual decision')
+   for(const exit of r.completed)assert.equal(exit.dir,r.turns[exit.index]?.dir,id+' exit disagrees with navigation')
    if(r.ped){
      const waiting=data.filter(f=>f.i===0&&f.person&&f.color==='green')
      assert.ok(waiting.length>3&&r.pedGap>0&&r.entries[0].t>waiting.at(-1).t,id+' yields to pedestrian')

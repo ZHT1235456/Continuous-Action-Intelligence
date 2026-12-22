@@ -5,31 +5,6 @@ export const BELOW=116,ROWS=130
 const f=144/Math.tan(26*Math.PI/180),pitch=.0825
 const median=a=>a.sort((x,y)=>x-y)[a.length>>1]
 
-export function direction(sky,pair){
-  if(!pair)return null
-  const {x,y,span,color}=pair
-  const scale=span/3.6
-  const cx=x+(color==='red'?.589:color==='green'?-.589:0)*scale
-  const cy=y-2.25*scale
-  const radius=1.22*scale
-  let white=0,blue=0,weight=0,n=0
-  for(let j=Math.floor(cy-radius);j<=cy+radius;j++)
-    for(let i=Math.floor(cx-radius);i<=cx+radius;i++){
-      const u=(i+.5-cx)/radius,v=(j+.5-cy)/radius
-      if(Math.abs(u)>.85||Math.abs(v)>.84)continue
-      const k=((j-ROI.y)*ROI.w+i-ROI.x)*4
-      const r=sky[k],g=sky[k+1],b=sky[k+2]
-      if(b>r+46&&b>g+27)blue++
-      if(r>158&&g>171&&b>165&&b-r<60&&v<.09&&v>-.61){
-        white++;weight+=u
-      }
-      n++
-    }
-  if(blue<n*.23||white<3||radius<5)return null
-  const centroid=weight/white
-  return Math.abs(centroid)<.132?0:centroid<0?1:-1
-}
-
 function markings(lower){
   const rows=[],guides=[]
   for(let j=148;j<=244;j+=3){
@@ -138,7 +113,7 @@ function chevrons(sky,lower){
   return best
 }
 
-export function streetFeatures(lower,sky,pair,previous){
+export function streetFeatures(lower,sky,previous){
   const {rows,guides}=markings(lower)
   let moving=0,red=0
   for(let j=122;j<151;j+=2)for(let i=175;i<337;i+=2){
@@ -146,7 +121,7 @@ export function streetFeatures(lower,sky,pair,previous){
     if(r>75&&r>g*1.65&&r>b*1.5&&g<77)red++
     if(previous&&Math.abs(g-previous[k+1])>43&&g<68)moving++
   }
-  return {rows,guides,panel:chevrons(sky,lower),sign:direction(sky,pair),person:pedestrians(lower),red,moving}
+  return {rows,guides,panel:chevrons(sky,lower),person:pedestrians(lower),red,moving}
 }
 
 // Assign the two yellow boundaries to the ego carriageway. Linearise in

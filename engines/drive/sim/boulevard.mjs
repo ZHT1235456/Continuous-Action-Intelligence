@@ -1,3 +1,4 @@
+import {cruiseRoute} from './itinerary.mjs'
 import {hash,clamp} from './math.mjs'
 
 // Road construction and independent scoring. Coordinates are metres east
@@ -27,10 +28,7 @@ export function at(l,s,d=0){
   const p=s<=l.end?lane(l,s,d):corner(l,(s-l.end)/l.arc,d)
   return toWorld(l,p.x,p.y,p.psi)
 }
-function leg(i,origin,station,mirror){
-  // Turn pairs form parallel avenues, separated by a full cross street.
-  const pair=[1,-1,0,-1,1,0,1,-1,-1,1]
-  const turn=pair[i%pair.length]*mirror
+function leg(i,origin,station,mirror,turn){
   const radius=HALF+OFFSET*turn,arc=turn?QUARTER*radius:30
   const from=i?17:4,run=i?74+hash(i*887)%20:71
   const shift=(i%2?-1:1)*mirror*(i?18+hash(742+i)%10:21)
@@ -39,14 +37,15 @@ function leg(i,origin,station,mirror){
     truck:i%4===0?from+run+32:i%4===2?from+run+31:null}
 }
 export class Grid{
-  constructor(mirror=1){
+  constructor(mirror=1,route=cruiseRoute(mirror)){
+    this.route=route
     this.mirror=mirror
-    this.legs=[leg(0,{x:0,y:0,psi:0},0,mirror)]
+    this.legs=[leg(0,{x:0,y:0,psi:0},0,mirror,route(0))]
   }
   get(i){
     while(this.legs.at(-1).i<i){
       const l=this.legs.at(-1),s=l.end+l.arc
-      this.legs.push(leg(l.i+1,at(l,s),l.station+s,this.mirror))
+      this.legs.push(leg(l.i+1,at(l,s),l.station+s,this.mirror,this.route(l.i+1)))
       if(this.legs.length>7)this.legs.shift()
     }
     return this.legs.find(l=>l.i===i)

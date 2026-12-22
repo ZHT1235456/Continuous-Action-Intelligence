@@ -102,7 +102,7 @@ export function createBrain(engines=makeEngines(),{repeatFrame=false,motion=true
       }
       const id=lang.index
       const light=signalFromPixels(packet.sky,!!packet.lower)
-      const street=packet.lower?streetFeatures(packet.lower,packet.sky,light,previousLower):null
+      const street=packet.lower?streetFeatures(packet.lower,packet.sky,previousLower):null
       previousLower=packet.lower
       const visual={light,street,board:serviceBoard(packet.sky),road:road(rgb,stamp,ego,objects),stamp,tag,frames:clip.count,objects,crossing,velocity,speed:clip.speed,brake:image.brake,
         lang:COMMANDS[id].id,confidence:lang.p[id],commit,locked,command,call:++count,

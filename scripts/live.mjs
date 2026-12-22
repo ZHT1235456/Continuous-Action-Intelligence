@@ -40,6 +40,11 @@ try{
  assert.ok(final.t>=duration&&final.distance>260&&final.returns>=1&&final.stops>=1&&final.releases>=1&&final.redEntries===0)
  assert.ok(traces.some(s=>s.light==='red'&&s.speed<.2&&s.stopLine>0))
  assert.ok(traces.some(s=>s.phase[0]==='礼让行人'&&s.light==='green'))
- if(duration>=64)assert.ok(final.left>=1&&final.right>=1)
+ if(duration>=64){
+   assert.ok(final.left>=1&&final.right>=1)
+   assert.ok(traces.some(s=>s.navigation.inside&&s.navigation.dir===1&&s.turn===1))
+   assert.ok(traces.some(s=>s.navigation.inside&&s.navigation.dir===-1&&s.turn===-1))
+   assert.equal(final.navigation.dir,0)
+ }
  assert.deepEqual(errors,[])
 }finally{await browser.close()}
