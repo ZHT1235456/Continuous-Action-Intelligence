@@ -59,6 +59,7 @@ async function interaction(f,name){
    assert.deepEqual((await info()).navigation,a.navigation)
  }else assert.equal(await f.locator('#navigation').count(),0)
  console.log(name,a.t,a.used,a.distance,a.phase)
+ assert.equal(await f.locator('#eye').count(),0)
  await f.locator('#monitor').click()
  await check(f,()=>window.telemetry().fpv)
  await page.keyboard.press('v')

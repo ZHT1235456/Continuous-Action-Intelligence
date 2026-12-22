@@ -25,7 +25,6 @@ export function stage(name,labels,start=0){
         <button id="choose" aria-expanded="false" aria-controls="choices" aria-label="${air?'飞行指令':'巡航速度'}"><span></span>${icon('down')}</button>
         <nav id="choices" aria-label="${air?'飞行指令':'驾驶场景'}" hidden></nav>
         ${button('retry','retry','重新开始 · Shift + R')}
-        ${button('eye','eye','切换视角 · V')}
         ${button('pause','pause','暂停 · 空格')}
         ${button('full','expand','全屏 · F')}
       </div>
@@ -108,12 +107,12 @@ export function stage(name,labels,start=0){
   $('retry').onclick=()=>change(state.index,true)
   choose.onclick=()=>openMenu(menu.hidden)
   $('pause').onclick=()=>{if(api&&!body.classList.contains('loading'))pause(!state.paused)}
-  $('eye').onclick=$('monitor').onclick=()=>{
+  $('monitor').onclick=()=>{
     state.fpv=!state.fpv;state.dirty=true
     body.classList.toggle('fpv',state.fpv)
-    $('eye').setAttribute('aria-pressed',String(state.fpv))
-    $('eye').title=state.fpv?'返回跟拍 · V':'切换视角 · V'
-    $('eye').setAttribute('aria-label',$('eye').title)
+    $('monitor').setAttribute('aria-pressed',String(state.fpv))
+    $('monitor').title=state.fpv?'返回跟拍 · V':'切换视角 · V'
+    $('monitor').setAttribute('aria-label',$('monitor').title)
     wake()
   }
   $('full').onclick=()=>{
@@ -149,12 +148,12 @@ export function stage(name,labels,start=0){
     if(e.code==='Escape'){
       if(full&&isEmbed&&native){notify('fullscreen')}
       else if(!menu.hidden){openMenu(false);choose.focus()}
-      else if(state.fpv)$('eye').click()
+      else if(state.fpv)$('monitor').click()
       else go()
       return
     }
     if(e.code==='Space'){e.preventDefault();$('pause').click()}
-    if(e.code==='KeyV')$('eye').click()
+    if(e.code==='KeyV')$('monitor').click()
     if(e.code==='KeyF')$('full').click()
     if(e.code==='KeyR'){if(e.shiftKey)$('retry').click();else api?.reset()}
     if(e.code==='KeyL')change((state.index+1)%labels.length)
